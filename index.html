@@ -276,12 +276,19 @@
     state.sort = p.get("sort")==="new"?"new":"end";
     state.deal = p.get("deal")||"";
     LIST_KEYS.forEach(function(k){ var v=p.get(k); state[k]= v? v.split(",").filter(Boolean):[]; });
+    // 아무 조건 없이 들어오면 기본값은 '오늘 쓸 수 있는' (주소에는 남기지 않음)
+    var keys = []; p.forEach(function(v,k){ keys.push(k); });
+    var viewAll = p.get("view")==="all";
+    state.defaultDay = keys.length===0 || (viewAll && keys.length===1);
+    if(state.defaultDay && !viewAll) state.day = WEEK[dow(TODAY)];
   }
   function writeURL(){
     var p = new URLSearchParams();
     if(state.q) p.set("q",state.q);
     if(state.quick) p.set("quick",state.quick);
-    if(state.day) p.set("day",state.day);
+    var isDefault = state.defaultDay && state.day===WEEK[dow(TODAY)];
+    if(state.day && !isDefault) p.set("day",state.day);
+    if(!state.day && state.defaultDay) p.set("view","all");
     if(state.sort!=="end") p.set("sort",state.sort);
     if(state.deal) p.set("deal",state.deal);
     LIST_KEYS.forEach(function(k){ if(state[k].length) p.set(k,state[k].join(",")); });
@@ -335,7 +342,7 @@
     return out;
   }
   function activeFilterCount(){
-    return (state.day?1:0)+LIST_KEYS.reduce(function(n,k){return n+state[k].length;},0);
+    return ((state.day && !(state.defaultDay && state.day===WEEK[dow(TODAY)]))?1:0)+LIST_KEYS.reduce(function(n,k){return n+state[k].length;},0);
   }
 
   // ---------- 그리기 ----------
@@ -499,7 +506,7 @@
   window.addEventListener("resize", fitPanel);
   fbtn.addEventListener("click", function(){ togglePanel(!panel.classList.contains("open")); });
   document.getElementById("doneBtn").addEventListener("click", function(){ togglePanel(false); document.getElementById("list").scrollIntoView({behavior:"smooth",block:"start"}); });
-  function resetAll(){ state.deal=""; state.quick=""; state.day=""; LIST_KEYS.forEach(function(k){state[k]=[];}); state.q=""; qEl.value=""; render(); }
+  function resetAll(){ state.deal=""; state.quick=""; state.defaultDay=true; state.day=WEEK[dow(TODAY)]; LIST_KEYS.forEach(function(k){state[k]=[];}); state.q=""; qEl.value=""; render(); }
   document.getElementById("resetBtn").addEventListener("click", resetAll);
   function toast(msg){ var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.remove("show");},1800); }
   var BASE = "https://cherrypickerskr.github.io/";
@@ -538,7 +545,7 @@
   function renderCapture(){
     var p = new URLSearchParams(location.search);
     var max = Math.min(10, Math.max(3, +p.get("n")||8));
-    var rows = DATA.filter(function(d){ return isActive(d) && !notStarted(d); });
+    var rows = DATA.filter(function(d){ return usableOn(d, TODAY); });
     rows.sort(function(a,b){ return (a.end||"9999").localeCompare(b.end||"9999") || postNum(b.id)-postNum(a.id); });
     var shown = rows.slice(0,max), rest = rows.length-shown.length;
     document.body.classList.add("capture");
