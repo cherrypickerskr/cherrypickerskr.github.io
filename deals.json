@@ -1,15 +1,22 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "deals": [
     {
       "id": "P175",
       "brand": "스타벅스",
       "title": "네이버페이 20% 적립 + 제조 음료 20% 쿠폰",
       "category": "카페",
-      "pay": ["네이버페이"],
+      "pay": [
+        "네이버페이"
+      ],
       "anyone": false,
-      "channel": ["매장"],
-      "tags": ["적립", "쿠폰"],
+      "channel": [
+        "매장"
+      ],
+      "tags": [
+        "적립",
+        "쿠폰"
+      ],
       "start": "2026-12-11",
       "end": "2026-12-31",
       "benefits": [
@@ -21,8 +28,15 @@
         "적립은 선착순, 소진 시 조기 종료",
         "트렌타·리저브 등 일부 음료는 쿠폰 제외"
       ],
-      "source": { "label": "스타벅스 공식", "url": "https://www.starbucks.co.kr/whats_new/campaign_view.do?pro_seq=3663" },
-      "posts": { "instagram": "Dg0Hxbxg6u-", "threads": "Dg03DmKjON3", "x": "2131524432011350455" },
+      "source": {
+        "label": "스타벅스 공식",
+        "url": "https://www.starbucks.co.kr/whats_new/campaign_view.do?pro_seq=3663"
+      },
+      "posts": {
+        "instagram": "Dg0Hxbxg6u-",
+        "threads": "Dg03DmKjON3",
+        "x": "2131524432011350455"
+      },
       "checked": "2026-12-12"
     },
     {
@@ -30,10 +44,16 @@
       "brand": "이삭토스트",
       "title": "카카오페이 굿딜 전 상품 10% 할인, 횟수 무제한",
       "category": "버거·토스트",
-      "pay": ["카카오페이"],
+      "pay": [
+        "카카오페이"
+      ],
       "anyone": false,
-      "channel": ["매장"],
-      "tags": ["쿠폰"],
+      "channel": [
+        "매장"
+      ],
+      "tags": [
+        "쿠폰"
+      ],
       "start": "2026-12-10",
       "end": "2026-12-20",
       "benefits": [
@@ -44,8 +64,15 @@
         "일부 매장 제외",
         "1회 최대 할인 금액은 공지에 없어요 → 카카오페이 앱에서 확인"
       ],
-      "source": { "label": "카카오페이 앱 굿딜", "url": "" },
-      "posts": { "instagram": "Dgxhm8CA_le", "threads": "DgychOOAW7b", "x": "2131184694037557290" },
+      "source": {
+        "label": "카카오페이 앱 굿딜",
+        "url": ""
+      },
+      "posts": {
+        "instagram": "Dgxhm8CA_le",
+        "threads": "DgychOOAW7b",
+        "x": "2131184694037557290"
+      },
       "checked": "2026-12-10"
     },
     {
@@ -53,10 +80,16 @@
       "brand": "배스킨라빈스",
       "title": "카카오페이 굿딜 전 상품 20% 즉시 할인 (1회 최대 6,000원)",
       "category": "디저트",
-      "pay": ["카카오페이"],
+      "pay": [
+        "카카오페이"
+      ],
       "anyone": false,
-      "channel": ["매장"],
-      "tags": ["쿠폰"],
+      "channel": [
+        "매장"
+      ],
+      "tags": [
+        "쿠폰"
+      ],
       "start": "2026-12-08",
       "end": "2026-12-17",
       "benefits": [
@@ -67,8 +100,15 @@
         "제휴(카드·통신사)·매장 할인 행사·온라인 쿠폰과 중복 불가",
         "공항·백화점·휴게소 등 일부 매장 제한"
       ],
-      "source": { "label": "카카오페이 앱 굿딜", "url": "" },
-      "posts": { "instagram": "DgxhbRqggde", "threads": "DgyZFb5jaz3", "x": "2131177141052289454" },
+      "source": {
+        "label": "카카오페이 앱 굿딜",
+        "url": ""
+      },
+      "posts": {
+        "instagram": "DgxhbRqggde",
+        "threads": "DgyZFb5jaz3",
+        "x": "2131177141052289454"
+      },
       "checked": "2026-12-10"
     },
     {
@@ -78,8 +118,14 @@
       "category": "치킨",
       "pay": [],
       "anyone": true,
-      "channel": ["매장", "앱", "배달"],
-      "tags": ["가격할인"],
+      "channel": [
+        "매장",
+        "앱",
+        "배달"
+      ],
+      "tags": [
+        "가격할인"
+      ],
       "start": "2026-12-08",
       "end": "2027-01-04",
       "benefits": [
@@ -91,8 +137,15 @@
         "다른 할인·쿠폰 중복 불가",
         "에버랜드·인천공항T1·코엑스MALL·인스파이어 매장 제외"
       ],
-      "source": { "label": "KFC 공식", "url": "https://www.kfckorea.com/promotion/promotionList/detail/1139" },
-      "posts": { "instagram": "DgxN1xXAdkm", "threads": "DgyO0s9AsBM", "x": "2131154497829241189" },
+      "source": {
+        "label": "KFC 공식",
+        "url": "https://www.kfckorea.com/promotion/promotionList/detail/1139"
+      },
+      "posts": {
+        "instagram": "DgxN1xXAdkm",
+        "threads": "DgyO0s9AsBM",
+        "x": "2131154497829241189"
+      },
       "checked": "2026-12-10"
     },
     {
@@ -102,8 +155,13 @@
       "category": "버거·토스트",
       "pay": [],
       "anyone": true,
-      "channel": ["매장", "포장"],
-      "tags": ["가격할인"],
+      "channel": [
+        "매장",
+        "포장"
+      ],
+      "tags": [
+        "가격할인"
+      ],
       "start": "2026-12-07",
       "end": "2026-12-20",
       "benefits": [
@@ -114,8 +172,15 @@
         "배달 제외, 앱 주문은 매장에서 확인",
         "재고 소진 시 조기 종료"
       ],
-      "source": { "label": "파파이스 공식", "url": "https://popeyes.co.kr/event/75" },
-      "posts": { "instagram": "DgxNpWVg0Os", "threads": "DgyLXnHCME5", "x": "2131146946358210828" },
+      "source": {
+        "label": "파파이스 공식",
+        "url": "https://popeyes.co.kr/event/75"
+      },
+      "posts": {
+        "instagram": "DgxNpWVg0Os",
+        "threads": "DgyLXnHCME5",
+        "x": "2131146946358210828"
+      },
       "checked": "2026-12-10"
     },
     {
@@ -125,8 +190,12 @@
       "category": "버거·토스트",
       "pay": [],
       "anyone": true,
-      "channel": ["앱"],
-      "tags": ["쿠폰"],
+      "channel": [
+        "앱"
+      ],
+      "tags": [
+        "쿠폰"
+      ],
       "start": "2026-12-08",
       "end": "2026-12-14",
       "benefits": [
@@ -139,7 +208,10 @@
         "맥도날드 앱 쿠폰함의 쿠폰으로 사용",
         "매장·드라이브스루·배달 사용 범위와 1인 횟수는 앱에서 확인"
       ],
-      "source": { "label": "맥도날드 앱", "url": "" },
+      "source": {
+        "label": "맥도날드 앱",
+        "url": ""
+      },
       "posts": {},
       "checked": "2026-12-07"
     },
@@ -150,8 +222,13 @@
       "category": "치킨",
       "pay": [],
       "anyone": true,
-      "channel": ["앱", "포장"],
-      "tags": ["증정"],
+      "channel": [
+        "앱",
+        "포장"
+      ],
+      "tags": [
+        "증정"
+      ],
       "start": "2026-12-01",
       "end": "2026-12-31",
       "benefits": [
@@ -162,8 +239,15 @@
         "최소 주문금액·1인 횟수는 공지에 없어요",
         "배달·포장 범위, 쿠폰 받는 법은 앱에서 확인"
       ],
-      "source": { "label": "멕시카나 공식", "url": "https://www.mexicana.co.kr/community/notice.asp?mode=view&idx=35734" },
-      "posts": { "instagram": "DggX0LFH4JF", "threads": "DggXh1LnzhM", "x": "2128640151660499254" },
+      "source": {
+        "label": "멕시카나 공식",
+        "url": "https://www.mexicana.co.kr/community/notice.asp?mode=view&idx=35734"
+      },
+      "posts": {
+        "instagram": "DggX0LFH4JF",
+        "threads": "DggXh1LnzhM",
+        "x": "2128640151660499254"
+      },
       "checked": "2026-12-04"
     },
     {
@@ -171,11 +255,20 @@
       "brand": "던킨",
       "title": "DONUT FRYDAY 글레이즈드 6팩 9,900원·12팩 17,900원",
       "category": "디저트",
-      "pay": ["네이버페이"],
+      "pay": [
+        "네이버페이"
+      ],
       "anyone": true,
-      "channel": ["매장"],
-      "tags": ["가격할인", "요일할인"],
-      "weekdays": ["금"],
+      "channel": [
+        "매장"
+      ],
+      "tags": [
+        "가격할인",
+        "요일할인"
+      ],
+      "weekdays": [
+        "금"
+      ],
       "start": "2026-08-07",
       "end": "2026-12-25",
       "benefits": [
@@ -186,8 +279,15 @@
         "매장에서 당일 현장 구매만, 매장별 한정 수량",
         "일부 매장 제외 → 방문 전 매장에 문의"
       ],
-      "source": { "label": "던킨 공식", "url": "https://www.dunkindonuts.co.kr/event/view?id=5423" },
-      "posts": { "instagram": "DggW18Rn5m2", "threads": "DggWeMon46R", "x": "2128637755228103150" },
+      "source": {
+        "label": "던킨 공식",
+        "url": "https://www.dunkindonuts.co.kr/event/view?id=5423"
+      },
+      "posts": {
+        "instagram": "DggW18Rn5m2",
+        "threads": "DggWeMon46R",
+        "x": "2128637755228103150"
+      },
       "checked": "2026-12-04"
     },
     {
@@ -197,8 +297,13 @@
       "category": "치킨",
       "pay": [],
       "anyone": true,
-      "channel": ["매장"],
-      "tags": ["가격할인", "주류"],
+      "channel": [
+        "매장"
+      ],
+      "tags": [
+        "가격할인",
+        "주류"
+      ],
       "start": "2026-12-01",
       "end": "2027-01-31",
       "benefits": [
@@ -210,8 +315,15 @@
         "안산중앙점·송파역점 제외, 매장마다 맥주 판매 여부가 달라요",
         "청소년 판매 불가"
       ],
-      "source": { "label": "파파이스 공식", "url": "https://popeyes.co.kr/event/73" },
-      "posts": { "instagram": "DgbwqsyH7bb", "threads": "Dgbw-O4I2Wd", "x": "2127993137243300111" },
+      "source": {
+        "label": "파파이스 공식",
+        "url": "https://popeyes.co.kr/event/73"
+      },
+      "posts": {
+        "instagram": "DgbwqsyH7bb",
+        "threads": "Dgbw-O4I2Wd",
+        "x": "2127993137243300111"
+      },
       "checked": "2026-12-02"
     },
     {
@@ -221,8 +333,13 @@
       "category": "베이커리·케이크",
       "pay": [],
       "anyone": true,
-      "channel": ["매장", "앱"],
-      "tags": ["쿠폰"],
+      "channel": [
+        "매장",
+        "앱"
+      ],
+      "tags": [
+        "쿠폰"
+      ],
       "start": "2026-11-20",
       "end": "2026-12-13",
       "benefits": [
@@ -232,8 +349,15 @@
       "notes": [
         "26년 최초 마케팅 수신·CJ 옴니서비스 동의 고객 대상 → 앱에서 확인"
       ],
-      "source": { "label": "뚜레쥬르 앱", "url": "" },
-      "posts": { "instagram": "DgbHCpXH-eb", "threads": "DgbG_-rju3J", "x": "2127900559541989377" },
+      "source": {
+        "label": "뚜레쥬르 앱",
+        "url": ""
+      },
+      "posts": {
+        "instagram": "DgbHCpXH-eb",
+        "threads": "DgbG_-rju3J",
+        "x": "2127900559541989377"
+      },
       "checked": "2026-12-01"
     },
     {
@@ -243,8 +367,12 @@
       "category": "버거·토스트",
       "pay": [],
       "anyone": true,
-      "channel": ["매장"],
-      "tags": ["가격할인"],
+      "channel": [
+        "매장"
+      ],
+      "tags": [
+        "가격할인"
+      ],
       "start": "2026-11-30",
       "end": "2026-12-13",
       "benefits": [
@@ -255,8 +383,15 @@
         "1인 5개까지, 딜리버리·예약·단체 주문 불가",
         "제외 매장 46곳, 매장별 조기 종료 가능"
       ],
-      "source": { "label": "버거킹 공식", "url": "https://www.burgerking.co.kr/event/detail/1838" },
-      "posts": { "instagram": "DgWRcTYHzCx", "threads": "DgWRRNHiRsm", "x": "2127219124879429960" },
+      "source": {
+        "label": "버거킹 공식",
+        "url": "https://www.burgerking.co.kr/event/detail/1838"
+      },
+      "posts": {
+        "instagram": "DgWRcTYHzCx",
+        "threads": "DgWRRNHiRsm",
+        "x": "2127219124879429960"
+      },
       "checked": "2026-12-12"
     },
     {
@@ -264,10 +399,16 @@
       "brand": "하삼동커피",
       "title": "당근 현장결제 50% 적립 (최대 1,000원)",
       "category": "카페",
-      "pay": ["당근페이"],
+      "pay": [
+        "당근페이"
+      ],
       "anyone": false,
-      "channel": ["매장"],
-      "tags": ["적립"],
+      "channel": [
+        "매장"
+      ],
+      "tags": [
+        "적립"
+      ],
       "start": "2026-11-25",
       "end": "2026-12-25",
       "benefits": [
@@ -277,55 +418,89 @@
       "notes": [
         "당근머니·포인트 결제만 (카드 현장결제 불가)"
       ],
-      "source": { "label": "당근 앱", "url": "" },
-      "posts": { "instagram": "DgJ1j6Ln0iC", "threads": "DgJ1iKuCaba", "x": "2125469531145384269" },
+      "source": {
+        "label": "당근 앱",
+        "url": ""
+      },
+      "posts": {
+        "instagram": "DgJ1j6Ln0iC",
+        "threads": "DgJ1iKuCaba",
+        "x": "2125469531145384269"
+      },
       "checked": "2026-11-25"
     },
     {
       "id": "P123-배라",
       "brand": "배스킨라빈스",
-      "title": "크리스마스 아이스크림 케이크 사전예약 최대 30%",
+      "title": "크리스마스 아이스크림 케이크 사전예약 최대 42%",
       "category": "베이커리·케이크",
-      "pay": ["해피포인트"],
+      "pay": [
+        "해피포인트"
+      ],
       "anyone": true,
-      "channel": ["앱"],
-      "tags": ["사전예약"],
+      "channel": [
+        "앱"
+      ],
+      "tags": [
+        "사전예약"
+      ],
       "start": "2026-11-19",
       "end": "2026-12-15",
       "benefits": [
-        "배라앱 29% + 해피포인트 1%",
-        "해피오더 23% + 카드 6% + 해피포인트 1%"
+        "케이크 사전예약 시 최대 23% 할인",
+        "+ 해피포인트플러스 결제 시 최대 14% OFF & 해피포인트 5% 적립 (15,000원 이상 주문 시 5천원 OFF, 매일 오전 9시 30분 선착순 3,000명, ID당 1일 1회)",
+        "또는 제휴카드(Npay·NHpay·신한SOL페이·KB페이) 결제 시 최대 6% 할인 & 1% 적립 (15,000원 이상 주문 시 2천원 OFF, 매일 오전 9시 30분 선착순 200명)"
       ],
       "notes": [
-        "최대 할인율에 카드·포인트 혜택이 포함돼 있어요",
-        "픽업 12/21~12/25"
+        "최대 42%는 사전예약 할인에 해피포인트플러스 결제 혜택(할인·적립)을 더한 수치예요",
+        "해피오더·배라앱 사전예약, 픽업 12/21~12/25",
+        "타쿠폰·타행사·제휴할인 중복 불가, 일부 점포 행사 제외"
       ],
-      "source": { "label": "배스킨라빈스 공식", "url": "https://www.baskinrobbins.co.kr/" },
-      "posts": { "instagram": "DgD1A8pHwLn", "threads": "DgD1AJEANil", "x": "2124623967013273774" },
-      "checked": "2026-11-23"
+      "source": {
+        "label": "배스킨라빈스 공식",
+        "url": "https://www.baskinrobbins.co.kr/play/event/view.php?seq=650"
+      },
+      "posts": {
+        "instagram": "DgD1A8pHwLn",
+        "threads": "DgD1AJEANil",
+        "x": "2124623967013273774"
+      },
+      "checked": "2026-12-14"
     },
     {
       "id": "P123-파바",
       "brand": "파리바게뜨",
-      "title": "크리스마스 케이크 28종 사전예약 최대 20%",
+      "title": "크리스마스 케이크 사전예약 최대 30%",
       "category": "베이커리·케이크",
       "pay": [],
       "anyone": true,
-      "channel": ["앱"],
-      "tags": ["사전예약"],
-      "start": "",
+      "channel": [
+        "앱"
+      ],
+      "tags": [
+        "사전예약"
+      ],
+      "start": "2026-11-11",
       "end": "2026-12-19",
       "benefits": [
-        "10% 쿠폰 + SKT·LGU+ 통신사 할인 최대 10%"
+        "대표 케이크 3종 최대 30% (선착순 20% 쿠폰 + 통신사 최대 10%)",
+        "홀리데이 케이크 29종 20% (10% 쿠폰 + 통신사 최대 10%)"
       ],
       "notes": [
-        "파바앱·해피오더 쿠폰은 ID당 1일 1회, 당일 사용",
         "최대 할인율에 통신사 할인이 포함돼 있어요",
+        "20% 쿠폰은 선착순 — 남았는지 파바앱에서 확인",
         "픽업 12/21~12/25"
       ],
-      "source": { "label": "파리바게뜨 공식", "url": "https://www.paris.co.kr/promotion/holiday-2026-preorder/" },
-      "posts": { "instagram": "DgD1A8pHwLn", "threads": "DgD1AJEANil", "x": "2124623967013273774" },
-      "checked": "2026-11-23"
+      "source": {
+        "label": "파리바게뜨 공식",
+        "url": "https://www.paris.co.kr/promotion/holiday-2026-preorder/"
+      },
+      "posts": {
+        "instagram": "DgD1A8pHwLn",
+        "threads": "DgD1AJEANil",
+        "x": "2124623967013273774"
+      },
+      "checked": "2026-12-14"
     },
     {
       "id": "P123-투썸",
@@ -334,8 +509,12 @@
       "category": "베이커리·케이크",
       "pay": [],
       "anyone": true,
-      "channel": ["앱"],
-      "tags": ["사전예약"],
+      "channel": [
+        "앱"
+      ],
+      "tags": [
+        "사전예약"
+      ],
       "start": "",
       "end": "2026-12-20",
       "benefits": [
@@ -346,8 +525,15 @@
         "제휴카드 종류는 투썸 공지에서 확인",
         "픽업 12/18~12/31"
       ],
-      "source": { "label": "투썸플레이스 공식", "url": "" },
-      "posts": { "instagram": "DgD1A8pHwLn", "threads": "DgD1AJEANil", "x": "2124623967013273774" },
+      "source": {
+        "label": "투썸플레이스 공식",
+        "url": ""
+      },
+      "posts": {
+        "instagram": "DgD1A8pHwLn",
+        "threads": "DgD1AJEANil",
+        "x": "2124623967013273774"
+      },
       "checked": "2026-11-23"
     },
     {
@@ -357,8 +543,12 @@
       "category": "베이커리·케이크",
       "pay": [],
       "anyone": true,
-      "channel": ["앱"],
-      "tags": ["사전예약"],
+      "channel": [
+        "앱"
+      ],
+      "tags": [
+        "사전예약"
+      ],
       "start": "",
       "end": "2026-12-22",
       "benefits": [
@@ -369,8 +559,15 @@
         "결제수단·회원 조건은 앱에서 확인",
         "픽업 12/18~12/25"
       ],
-      "source": { "label": "뚜레쥬르 공식", "url": "" },
-      "posts": { "instagram": "DgD1A8pHwLn", "threads": "DgD1AJEANil", "x": "2124623967013273774" },
+      "source": {
+        "label": "뚜레쥬르 공식",
+        "url": ""
+      },
+      "posts": {
+        "instagram": "DgD1A8pHwLn",
+        "threads": "DgD1AJEANil",
+        "x": "2124623967013273774"
+      },
       "checked": "2026-11-23"
     },
     {
@@ -378,10 +575,17 @@
       "brand": "파스쿠찌",
       "title": "요기요 케이크 사전예약 5종 10,000원 할인",
       "category": "베이커리·케이크",
-      "pay": ["요기요"],
+      "pay": [
+        "요기요"
+      ],
       "anyone": false,
-      "channel": ["앱"],
-      "tags": ["사전예약", "쿠폰"],
+      "channel": [
+        "앱"
+      ],
+      "tags": [
+        "사전예약",
+        "쿠폰"
+      ],
       "start": "2026-11-16",
       "end": "2026-12-13",
       "benefits": [
@@ -390,8 +594,15 @@
       "notes": [
         "요기요 앱 [사전예약] 쿠폰 받은 뒤 사전예약 주문"
       ],
-      "source": { "label": "요기요 앱", "url": "" },
-      "posts": { "instagram": "DgHzD58HycF", "threads": "DgHzGQUk7II", "x": "2125182641733554684" },
+      "source": {
+        "label": "요기요 앱",
+        "url": ""
+      },
+      "posts": {
+        "instagram": "DgHzD58HycF",
+        "threads": "DgHzGQUk7II",
+        "x": "2125182641733554684"
+      },
       "checked": "2026-11-24"
     },
     {
@@ -399,10 +610,17 @@
       "brand": "뚜레쥬르",
       "title": "요기요 케이크 사전예약 22종 11,000원 할인",
       "category": "베이커리·케이크",
-      "pay": ["요기요"],
+      "pay": [
+        "요기요"
+      ],
       "anyone": false,
-      "channel": ["앱"],
-      "tags": ["사전예약", "쿠폰"],
+      "channel": [
+        "앱"
+      ],
+      "tags": [
+        "사전예약",
+        "쿠폰"
+      ],
       "start": "2026-11-16",
       "end": "2026-12-18",
       "benefits": [
@@ -412,8 +630,15 @@
         "요기요 앱 [사전예약] 쿠폰 받은 뒤 사전예약 주문",
         "픽업 12/18~12/27"
       ],
-      "source": { "label": "요기요 앱", "url": "" },
-      "posts": { "instagram": "DgHzD58HycF", "threads": "DgHzGQUk7II", "x": "2125182641733554684" },
+      "source": {
+        "label": "요기요 앱",
+        "url": ""
+      },
+      "posts": {
+        "instagram": "DgHzD58HycF",
+        "threads": "DgHzGQUk7II",
+        "x": "2125182641733554684"
+      },
       "checked": "2026-11-24"
     },
     {
@@ -421,10 +646,17 @@
       "brand": "파리바게뜨",
       "title": "요기요 케이크 사전예약 27종 11,000원 할인",
       "category": "베이커리·케이크",
-      "pay": ["요기요"],
+      "pay": [
+        "요기요"
+      ],
       "anyone": false,
-      "channel": ["앱"],
-      "tags": ["사전예약", "쿠폰"],
+      "channel": [
+        "앱"
+      ],
+      "tags": [
+        "사전예약",
+        "쿠폰"
+      ],
       "start": "2026-11-16",
       "end": "2026-12-19",
       "benefits": [
@@ -434,8 +666,15 @@
         "요기요 앱 [사전예약] 쿠폰 받은 뒤 사전예약 주문",
         "픽업 12/18~12/27"
       ],
-      "source": { "label": "요기요 앱", "url": "" },
-      "posts": { "instagram": "DgHzD58HycF", "threads": "DgHzGQUk7II", "x": "2125182641733554684" },
+      "source": {
+        "label": "요기요 앱",
+        "url": ""
+      },
+      "posts": {
+        "instagram": "DgHzD58HycF",
+        "threads": "DgHzGQUk7II",
+        "x": "2125182641733554684"
+      },
       "checked": "2026-11-24"
     },
     {
@@ -443,10 +682,17 @@
       "brand": "파리크라상",
       "title": "요기요 케이크 사전예약 12종 11,000원 할인",
       "category": "베이커리·케이크",
-      "pay": ["요기요"],
+      "pay": [
+        "요기요"
+      ],
       "anyone": false,
-      "channel": ["앱"],
-      "tags": ["사전예약", "쿠폰"],
+      "channel": [
+        "앱"
+      ],
+      "tags": [
+        "사전예약",
+        "쿠폰"
+      ],
       "start": "2026-11-16",
       "end": "2026-12-19",
       "benefits": [
@@ -456,8 +702,15 @@
         "요기요 앱 [사전예약] 쿠폰 받은 뒤 사전예약 주문",
         "픽업 12/18~12/27"
       ],
-      "source": { "label": "요기요 앱", "url": "" },
-      "posts": { "instagram": "DgHzD58HycF", "threads": "DgHzGQUk7II", "x": "2125182641733554684" },
+      "source": {
+        "label": "요기요 앱",
+        "url": ""
+      },
+      "posts": {
+        "instagram": "DgHzD58HycF",
+        "threads": "DgHzGQUk7II",
+        "x": "2125182641733554684"
+      },
       "checked": "2026-11-24"
     }
   ]
