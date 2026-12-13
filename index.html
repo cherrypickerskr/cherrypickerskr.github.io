@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>체리피커스 — 지금 쓸 수 있는 할인</title>
 <meta name="description" content="체리피커스(@cherrypickerskr)가 확인해서 올린 외식·카페 할인을 브랜드·결제수단·요일별로 찾아보세요.">
+<!-- Google Analytics (GA4) — 실제 사이트에서만, 캡처 화면은 제외 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2WKJFF7MXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  if (location.hostname === 'cherrypickerskr.github.io' && !/[?&]capture=1/.test(location.search)) {
+    gtag('config', 'G-2WKJFF7MXX');
+  } else { window.__noTrack = true; }
+</script>
 <meta name="theme-color" content="#FFF7F2">
 <meta name="robots" content="index, follow, noai, noimageai, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -261,6 +271,7 @@
   <footer>
     <p>⚠️ 할인은 재고 소진·예산 소진으로 일찍 끝날 수 있어요. 가기 전에 공식 페이지나 앱에서 꼭 확인하세요.</p>
     <p>이 페이지는 체리피커스가 공식 공지·앱 화면을 보고 올린 글을 모은 거예요. 브랜드와 제휴한 광고가 아니에요.</p>
+    <p>방문 통계를 위해 Google 애널리틱스(쿠키)를 사용해요. 이름·연락처 같은 개인정보는 모으지 않아요.</p>
     <p id="updated"></p>
   </footer>
 </div>
@@ -277,6 +288,10 @@
 
   var state = { q:"", quick:"", day:"", cat:[], pay:[], ch:[], tag:[], brand:[], sort:"end", deal:"" };
   var DATA = [], UPDATED = "";
+
+  // ---------- 통계 이벤트 ----------
+  function track(name, params){ try{ if(!window.__noTrack && window.gtag) window.gtag("event", name, params||{}); }catch(e){} }
+  function dealOf(el){ var c = el && el.closest ? el.closest("details.card") : null; var id = c ? c.getAttribute("data-id") : ""; var d = DATA.filter(function(x){return x.id===id;})[0]; return {deal_id:id, brand: d?d.brand:""}; }
 
   // ---------- 날짜 (한국 시간 기준) ----------
   function todayKST(){
@@ -519,14 +534,18 @@
 
   // ---------- 이벤트 ----------
   var qEl = document.getElementById("q"), qTimer = null;
-  function onSearch(){ clearTimeout(qTimer); qTimer = setTimeout(function(){ state.q = qEl.value; render(); }, 180); }
+  var sTimer = null;
+  function onSearch(){
+    clearTimeout(qTimer); qTimer = setTimeout(function(){ state.q = qEl.value; render(); }, 180);
+    clearTimeout(sTimer); sTimer = setTimeout(function(){ var v = qEl.value.trim(); if(v.length>=1) track("search", {search_term: v.slice(0,40), results: filtered().length}); }, 1500);
+  }
   qEl.addEventListener("input", function(e){ if(e.isComposing) return; onSearch(); });
   qEl.addEventListener("compositionend", onSearch);
   document.getElementById("clearQ").addEventListener("click", function(){ qEl.value=""; state.q=""; render(); qEl.focus(); });
-  document.getElementById("sort").addEventListener("change", function(e){ state.sort = e.target.value; render(); });
+  document.getElementById("sort").addEventListener("change", function(e){ state.sort = e.target.value; track("sort", {sort_type: state.sort}); render(); });
   document.getElementById("quick").addEventListener("click", function(e){
     var b = e.target.closest("[data-q]"); if(!b) return;
-    var k = b.getAttribute("data-q");
+    var k = b.getAttribute("data-q"); track("filter", {filter_type:"quick", filter_value:k});
     // 빠른 필터는 하나만 선택 (오늘 쓸 수 있는 = 요일 '오늘')
     var t = WEEK[dow(TODAY)];
     if(k==="today"){ var on = state.day===t; state.quick=""; state.day = on ? "" : t; }
@@ -535,7 +554,7 @@
   });
   document.getElementById("panel").addEventListener("click", function(e){
     var b = e.target.closest(".chip"); if(!b) return;
-    var key = b.parentNode.getAttribute("data-key"), v = b.getAttribute("data-v");
+    var key = b.parentNode.getAttribute("data-key"), v = b.getAttribute("data-v"); track("filter", {filter_type:key, filter_value:v});
     if(key==="day"){ state.day = state.day===v ? "" : v; }
     else { var i = state[key].indexOf(v); if(i>=0) state[key].splice(i,1); else state[key].push(v); }
     render();
@@ -577,8 +596,9 @@
     } else fallback();
   }
   function closeSheet(){ var bg=document.getElementById("sheetBg"); bg.classList.remove("show"); bg.setAttribute("aria-hidden","true"); }
-  function shareLink(title, text, url){
-    shareData = {title:title, text:text, url:url};
+  function shareLink(title, text, url, kind){
+    shareData = {title:title, text:text, url:url, kind:kind||"page"};
+    track("share_open", {share_type: shareData.kind});
     document.getElementById("sheetText").textContent = text;
     document.getElementById("sheetUrl").value = url;
     document.getElementById("sheetX").href = "https://x.com/intent/post?text="+encodeURIComponent(text)+"&url="+encodeURIComponent(url);
@@ -586,9 +606,12 @@
     document.getElementById("sheetNative").hidden = !navigator.share;
     var bg=document.getElementById("sheetBg"); bg.classList.add("show"); bg.setAttribute("aria-hidden","false");
   }
-  document.getElementById("sheetCopy").addEventListener("click", function(){ if(shareData) copyText(shareData.text+"\n"+shareData.url); });
+  document.getElementById("sheetCopy").addEventListener("click", function(){ if(shareData){ copyText(shareData.text+"\n"+shareData.url); track("share",{method:"copy", share_type:shareData.kind}); } });
+  document.getElementById("sheetX").addEventListener("click", function(){ if(shareData) track("share",{method:"x", share_type:shareData.kind}); });
+  document.getElementById("sheetTh").addEventListener("click", function(){ if(shareData) track("share",{method:"threads", share_type:shareData.kind}); });
   document.getElementById("sheetNative").addEventListener("click", function(){
     if(!shareData || !navigator.share) return;
+    track("share",{method:"native", share_type:shareData.kind});
     navigator.share(shareData).then(closeSheet).catch(function(err){ if(!err || err.name!=="AbortError") copyText(shareData.text+"\n"+shareData.url); });
   });
   document.getElementById("sheetClose").addEventListener("click", closeSheet);
@@ -597,7 +620,7 @@
   document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeSheet(); });
   function shareDeal(id){
     var d = DATA.filter(function(x){return x.id===id;})[0]; if(!d) return;
-    shareLink("체리피커스 할인", "🍒 "+d.brand+" "+d.title+(d.end?" (~"+mdShort(d.end)+")":""), BASE+"?deal="+encodeURIComponent(id));
+    shareLink("체리피커스 할인", "🍒 "+d.brand+" "+d.title+(d.end?" (~"+mdShort(d.end)+")":""), BASE+"?deal="+encodeURIComponent(id), "deal");
   }
   function describeFilters(){
     var parts=[];
@@ -608,15 +631,28 @@
     return parts.join(" / ");
   }
   document.getElementById("sharePage").addEventListener("click", function(){
-    shareLink("체리피커스 할인 찾기", "🍒 지금 쓸 수 있는 외식·카페 할인 모음 — 체리피커스", BASE);
+    shareLink("체리피커스 할인 찾기", "🍒 지금 쓸 수 있는 외식·카페 할인 모음 — 체리피커스", BASE, "page");
   });
   document.getElementById("shareFilter").addEventListener("click", function(){
     var n = filtered().length;
-    shareLink("체리피커스 할인 찾기", "🍒 "+describeFilters()+" 할인 "+n+"개 — 체리피커스", BASE+location.search);
+    shareLink("체리피커스 할인 찾기", "🍒 "+describeFilters()+" 할인 "+n+"개 — 체리피커스", BASE+location.search, "filter");
   });
   document.getElementById("list").addEventListener("click", function(e){
     if(e.target.closest("[data-reset]")) resetAll();
     var sb = e.target.closest("[data-share]"); if(sb) shareDeal(sb.getAttribute("data-share"));
+    var a = e.target.closest(".links a");
+    if(a){
+      var info = dealOf(a);
+      if(a.classList.contains("primary")) track("official_click", info);
+      else { info.platform = /instagram/.test(a.href)?"instagram":(/threads/.test(a.href)?"threads":"x"); track("post_click", info); }
+    }
+  });
+  document.getElementById("list").addEventListener("click", function(e){
+    var sm = e.target.closest("details.card > summary"); if(!sm) return;
+    if(!sm.parentNode.open) track("deal_expand", dealOf(sm));
+  });
+  document.querySelector(".sns").addEventListener("click", function(e){
+    var a = e.target.closest("a.ico"); if(a) track("sns_click", {platform: /instagram/.test(a.href)?"instagram":(/threads/.test(a.href)?"threads":"x")});
   });
   document.getElementById("single").addEventListener("click", function(e){ if(e.target.closest("[data-all]")){ state.deal=""; render(); window.scrollTo(0,0); } });
 
@@ -655,6 +691,7 @@
     if(new URLSearchParams(location.search).get("capture")==="1"){ renderCapture(); return; }
     if(UPDATED) document.getElementById("updated").textContent = "정보 업데이트: "+md(UPDATED);
     readURL();
+    if(state.deal) track("deal_link_open", {deal_id: state.deal});
     document.getElementById("q").value = state.q;
     render();
   }
