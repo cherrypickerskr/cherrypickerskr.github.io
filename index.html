@@ -292,8 +292,8 @@
   // ---------- 필터 ----------
   var QUICK = [
     {key:"today", label:"오늘 쓸 수 있는"},
-    {key:"endtoday", label:"오늘 마감", pink:true},
-    {key:"end3", label:"3일 안에 마감", pink:true},
+    {key:"endtoday", label:"오늘 마감"},
+    {key:"end3", label:"3일 안에 마감"},
     {key:"anyone", label:"결제 조건 없음"},
     {key:"weekly", label:"요일 할인"}
   ];
@@ -468,8 +468,10 @@
   document.getElementById("quick").addEventListener("click", function(e){
     var b = e.target.closest("[data-q]"); if(!b) return;
     var k = b.getAttribute("data-q");
-    if(k==="today"){ var t=WEEK[dow(TODAY)]; state.day = state.day===t ? "" : t; }
-    else { state.quick = state.quick===k ? "" : k; }
+    // 빠른 필터는 하나만 선택 (오늘 쓸 수 있는 = 요일 '오늘')
+    var t = WEEK[dow(TODAY)];
+    if(k==="today"){ var on = state.day===t; state.quick=""; state.day = on ? "" : t; }
+    else { var was = state.quick===k; state.quick = was ? "" : k; if(!was) state.day = ""; }
     render();
   });
   document.getElementById("panel").addEventListener("click", function(e){
