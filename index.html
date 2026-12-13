@@ -29,8 +29,8 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--cream);color:var(--ink)}
-  body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
-    -webkit-font-smoothing:antialiased;line-height:1.45;font-size:15px}
+  body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.45;font-size:15px;word-break:keep-all;overflow-wrap:anywhere}
   a{color:inherit}
   button{font:inherit;color:inherit}
   .wrap{max-width:640px;margin:0 auto;padding:0 16px}
@@ -104,6 +104,10 @@
   .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
   .links a{font-size:12.5px;font-weight:700;text-decoration:none;padding:7px 11px;border-radius:10px;border:1px solid var(--line);color:var(--navy);background:#fff}
   .links a.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .sharebtn{font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--pink);cursor:pointer}
+  .single{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--pink-soft);color:var(--pink);font-weight:700;font-size:13.5px;border-radius:12px;padding:10px 12px;margin-bottom:10px}
+  .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;font-size:13.5px;font-weight:600;padding:10px 16px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+  .toast.show{opacity:1}
   .checked{margin-top:8px;font-size:11.5px;color:#A29CAA}
   .checked.stale{color:var(--amber);font-weight:600}
   .applabel{font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:10px;background:var(--amber-soft);color:var(--amber)}
@@ -111,7 +115,7 @@
 
   .empty{text-align:center;padding:48px 16px;color:var(--muted)}
   .empty b{display:block;font-size:16px;color:var(--ink);margin-bottom:6px}
-  footer{padding:18px 0 40px;font-size:12.5px;color:var(--muted);line-height:1.6}
+  footer{padding:18px 0 calc(40px + env(safe-area-inset-bottom));font-size:12.5px;color:var(--muted);line-height:1.6}
   footer p{margin:0 0 6px}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
@@ -171,7 +175,9 @@
     </label>
   </div>
 
+  <div id="single"></div>
   <main class="list" id="list" aria-live="polite"></main>
+  <div class="toast" id="toast" role="status"></div>
 
   <footer>
     <p>⚠️ 할인은 재고 소진·예산 소진으로 일찍 끝날 수 있어요. 가기 전에 공식 페이지나 앱에서 꼭 확인하세요.</p>
@@ -189,7 +195,7 @@
   var TAG_ORDER = ["가격할인","쿠폰","적립","증정","1+1","사전예약","요일할인","주류"];
   var PAY_ORDER = ["네이버페이","카카오페이","토스페이","당근페이","요기요","해피포인트"];
 
-  var state = { q:"", quick:"", day:"", cat:[], pay:[], ch:[], tag:[], brand:[], sort:"end" };
+  var state = { q:"", quick:"", day:"", cat:[], pay:[], ch:[], tag:[], brand:[], sort:"end", deal:"" };
   var DATA = [], UPDATED = "";
 
   // ---------- 날짜 (한국 시간 기준) ----------
@@ -229,6 +235,7 @@
       return ia-ib || a.localeCompare(b,"ko");
     });
   }
+  function safeUrl(u){ try{ var x=new URL(String(u).trim()); return (x.protocol==="https:"||x.protocol==="http:")?x.href:""; }catch(e){ return ""; } }
   function postNum(id){ var m=/^P(\d+)/.exec(id||""); return m?+m[1]:0; }
 
   // ---------- URL에 필터 저장 (공유 가능한 링크) ----------
@@ -240,6 +247,7 @@
     state.day = p.get("day")||"";
     if(state.quick==="today"){ state.quick=""; state.day=WEEK[dow(TODAY)]; }
     state.sort = p.get("sort")==="new"?"new":"end";
+    state.deal = p.get("deal")||"";
     LIST_KEYS.forEach(function(k){ var v=p.get(k); state[k]= v? v.split(",").filter(Boolean):[]; });
   }
   function writeURL(){
@@ -248,6 +256,7 @@
     if(state.quick) p.set("quick",state.quick);
     if(state.day) p.set("day",state.day);
     if(state.sort!=="end") p.set("sort",state.sort);
+    if(state.deal) p.set("deal",state.deal);
     LIST_KEYS.forEach(function(k){ if(state[k].length) p.set(k,state[k].join(",")); });
     var qs = p.toString();
     try{ history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")); }catch(e){}
@@ -278,6 +287,7 @@
   function filtered(){
     var q = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     var dayDate = state.day ? nextDateFor(state.day) : "";
+    if(state.deal){ return DATA.filter(function(d){ return d.id===state.deal; }); }
     var out = DATA.filter(function(d){
       if(!isActive(d)) return false;
       if(!matchQuick(d)) return false;
@@ -360,8 +370,9 @@
   }
   function linksHTML(d){
     var out = [];
-    if(d.source && d.source.url){
-      out.push('<a class="primary" href="'+esc(d.source.url)+'" target="_blank" rel="noopener">'+esc(d.source.label||"공식 페이지")+' ↗</a>');
+    var su = d.source && d.source.url ? safeUrl(d.source.url) : "";
+    if(su){
+      out.push('<a class="primary" href="'+esc(su)+'" target="_blank" rel="noopener">'+esc(d.source.label||"공식 페이지")+' ↗</a>');
     }
     else if(d.source && d.source.label){
       out.push('<span class="applabel">📱 '+esc(d.source.label)+'에서 확인</span>');
@@ -370,7 +381,8 @@
     if(p.instagram) out.push('<a href="https://www.instagram.com/p/'+encodeURIComponent(p.instagram)+'/" target="_blank" rel="noopener">Instagram 글</a>');
     if(p.threads) out.push('<a href="https://www.threads.com/@cherrypickerskr/post/'+encodeURIComponent(p.threads)+'" target="_blank" rel="noopener">Threads 글</a>');
     if(p.x) out.push('<a href="https://x.com/cherrypickerskr/status/'+encodeURIComponent(p.x)+'" target="_blank" rel="noopener">X 글</a>');
-    return out.length ? '<div class="links">'+out.join("")+'</div>' : '';
+    out.push('<button type="button" class="sharebtn" data-share="'+esc(d.id)+'">공유</button>');
+    return '<div class="links">'+out.join("")+'</div>';
   }
   function checkedHTML(d){
     if(!d.checked) return '';
@@ -398,11 +410,16 @@
     var total = DATA.filter(isActive).length;
     var dayNote = state.day ? ' · '+esc(md(nextDateFor(state.day)))+' 기준' : '';
     document.getElementById("count").innerHTML = '<strong>'+rows.length+'개</strong> / 진행 중 '+total+'개'+dayNote;
+    var single = document.getElementById("single");
+    if(state.deal){
+      var ended = rows.length && !isActive(rows[0]);
+      single.innerHTML = '<div class="single"><span>'+(rows.length?(ended?'⏰ 이미 끝난 할인이에요':'공유받은 할인 1개'):'할인을 찾을 수 없어요')+'</span><button type="button" class="linkbtn" data-all>전체 할인 보기 →</button></div>';
+    } else single.innerHTML = '';
     var list = document.getElementById("list");
     var openIds = {};
     Array.prototype.forEach.call(list.querySelectorAll(".card details[open]"), function(el){ openIds[el.parentNode.getAttribute("data-id")]=1; });
     if(!rows.length){
-      list.innerHTML = '<div class="empty"><b>조건에 맞는 할인이 없어요</b>필터를 줄이거나 다른 검색어로 찾아보세요.<br><button type="button" class="linkbtn" data-reset>필터·검색 모두 지우기</button></div>';
+      list.innerHTML = (state.deal?'':'<div class="empty"><b>조건에 맞는 할인이 없어요</b>필터를 줄이거나 다른 검색어로 찾아보세요.<br><button type="button" class="linkbtn" data-reset>필터·검색 모두 지우기</button></div>');
     }else{
       list.innerHTML = rows.map(cardHTML).join("");
       Array.prototype.forEach.call(list.querySelectorAll(".card"), function(c){ if(openIds[c.getAttribute("data-id")]){ var dt=c.querySelector("details"); if(dt) dt.open=true; } });
@@ -452,9 +469,23 @@
   window.addEventListener("resize", fitPanel);
   fbtn.addEventListener("click", function(){ togglePanel(!panel.classList.contains("open")); });
   document.getElementById("doneBtn").addEventListener("click", function(){ togglePanel(false); document.getElementById("list").scrollIntoView({behavior:"smooth",block:"start"}); });
-  function resetAll(){ state.quick=""; state.day=""; LIST_KEYS.forEach(function(k){state[k]=[];}); state.q=""; qEl.value=""; render(); }
+  function resetAll(){ state.deal=""; state.quick=""; state.day=""; LIST_KEYS.forEach(function(k){state[k]=[];}); state.q=""; qEl.value=""; render(); }
   document.getElementById("resetBtn").addEventListener("click", resetAll);
-  document.getElementById("list").addEventListener("click", function(e){ if(e.target.closest("[data-reset]")) resetAll(); });
+  function toast(msg){ var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.remove("show");},1800); }
+  function shareDeal(id){
+    var d = DATA.filter(function(x){return x.id===id;})[0]; if(!d) return;
+    var url = location.origin+location.pathname+"?deal="+encodeURIComponent(id);
+    var text = "🍒 "+d.brand+" "+d.title+(d.end?" (~"+mdShort(d.end)+")":"");
+    if(navigator.share){ navigator.share({title:"체리피커스 할인", text:text, url:url}).catch(function(){}); return; }
+    var full = text+"\n"+url;
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(full).then(function(){toast("링크를 복사했어요");},function(){prompt("아래 링크를 복사하세요",url);}); }
+    else { prompt("아래 링크를 복사하세요",url); }
+  }
+  document.getElementById("list").addEventListener("click", function(e){
+    if(e.target.closest("[data-reset]")) resetAll();
+    var sb = e.target.closest("[data-share]"); if(sb) shareDeal(sb.getAttribute("data-share"));
+  });
+  document.getElementById("single").addEventListener("click", function(e){ if(e.target.closest("[data-all]")){ state.deal=""; render(); window.scrollTo(0,0); } });
 
   // ---------- 데이터 불러오기 ----------
   function start(json){
@@ -471,7 +502,7 @@
     .then(start)
     .catch(function(){
       document.getElementById("count").textContent = "할인 목록을 불러오지 못했어요";
-      document.getElementById("list").innerHTML = '<div class="empty"><b>잠시 후 다시 열어 주세요</b>계속 안 되면 체리피커스 인스타그램에서 최신 글을 확인하세요.</div>';
+      document.getElementById("list").innerHTML = '<div class="empty"><b>할인 목록을 못 불러왔어요</b>인터넷 연결을 확인하고 다시 시도해 주세요.<br><button type="button" class="linkbtn" onclick="location.reload()">다시 시도</button><br>계속 안 되면 체리피커스 인스타그램에서 최신 글을 확인하세요.</div>';
     });
 })();
 </script>
