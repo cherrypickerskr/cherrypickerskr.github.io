@@ -603,7 +603,10 @@
     document.getElementById("sheetUrl").value = url;
     document.getElementById("sheetX").href = "https://x.com/intent/post?text="+encodeURIComponent(text)+"&url="+encodeURIComponent(url);
     document.getElementById("sheetTh").href = "https://www.threads.net/intent/post?text="+encodeURIComponent(text+"\n"+url);
-    document.getElementById("sheetNative").hidden = !navigator.share;
+    // 인앱 브라우저(카카오톡·인스타그램·페이스북·스레드·네이버·라인 등)는 공유 기능이 있다고 나와도 실제로는 안 열려서 숨김
+    var ua = navigator.userAgent || "";
+    var inApp = /KAKAOTALK|Instagram|FBAN|FBAV|FB_IAB|Barcelona|NAVER\(inapp|Line\/|DaumApps|everytimeApp|; wv\)/i.test(ua);
+    document.getElementById("sheetNative").hidden = !navigator.share || inApp;
     var bg=document.getElementById("sheetBg"); bg.classList.add("show"); bg.setAttribute("aria-hidden","false");
   }
   document.getElementById("sheetCopy").addEventListener("click", function(){ if(shareData){ copyText(shareData.text+"\n"+shareData.url); track("share",{method:"copy", share_type:shareData.kind}); } });
