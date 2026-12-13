@@ -6,6 +6,7 @@
 <title>체리피커스 — 지금 쓸 수 있는 할인</title>
 <meta name="description" content="체리피커스(@cherrypickerskr)가 확인해서 올린 외식·카페 할인을 브랜드·결제수단·요일별로 찾아보세요.">
 <meta name="theme-color" content="#FFF7F2">
+<meta name="robots" content="index, follow, noai, noimageai, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:title" content="체리피커스 — 지금 쓸 수 있는 할인">
 <meta property="og:description" content="브랜드·결제수단·요일별로 진행 중인 외식·카페 할인 찾기">
@@ -41,6 +42,7 @@
   .brandline h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
   .brandline p{margin:2px 0 0;font-size:13px;color:var(--muted)}
   .sns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .sharepage{font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;background:var(--pink);border:1px solid var(--pink);color:#fff;cursor:pointer}
   .sns a{font-size:12.5px;font-weight:600;text-decoration:none;padding:6px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--navy)}
 
   .bar{position:sticky;top:0;z-index:10;background:linear-gradient(var(--cream) 85%,rgba(255,247,242,0));padding:12px 0 10px}
@@ -76,6 +78,7 @@
 
   .meta{display:flex;justify-content:space-between;align-items:center;margin:8px 0 10px;font-size:13px;color:var(--muted)}
   .meta strong{color:var(--ink)}
+  .sharefilter{font-size:13px;padding:0 0 0 6px}
   .meta select{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 8px;color:var(--ink)}
 
   .list{display:flex;flex-direction:column;gap:12px;padding-bottom:12px}
@@ -131,6 +134,7 @@
       </div>
     </div>
     <nav class="sns" aria-label="체리피커스 SNS">
+      <button type="button" class="sharepage" id="sharePage">🔗 이 페이지 공유</button>
       <a href="https://www.instagram.com/cherrypickerskr/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.threads.com/@cherrypickerskr" target="_blank" rel="noopener">Threads</a>
       <a href="https://x.com/cherrypickerskr" target="_blank" rel="noopener">X</a>
@@ -166,7 +170,7 @@
   </div>
 
   <div class="meta">
-    <span id="count">불러오는 중…</span>
+    <span><span id="count">불러오는 중…</span> <button type="button" class="linkbtn sharefilter" id="shareFilter" hidden>이 결과 공유</button></span>
     <label><span class="sr">정렬</span>
       <select id="sort">
         <option value="end">마감 임박순</option>
@@ -189,11 +193,12 @@
 <script>
 (function(){
   "use strict";
+  try{ if(window.top !== window.self){ window.top.location.href = window.self.location.href; } }catch(e){ document.documentElement.style.display="none"; }
   var WEEK = ["일","월","화","수","목","금","토"];
-  var CATS = ["카페","디저트","베이커리·케이크","버거·토스트","치킨","식사"];
+  var CATS = ["카페","디저트","베이커리·케이크","버거·토스트","치킨","피자","식사","편의점"];
   var CHANNELS = ["매장","포장","배달","앱"];
   var TAG_ORDER = ["가격할인","쿠폰","적립","증정","1+1","사전예약","요일할인","주류"];
-  var PAY_ORDER = ["네이버페이","카카오페이","토스페이","당근페이","요기요","해피포인트"];
+  var PAY_ORDER = ["네이버페이","카카오페이","토스페이","당근페이","페이코","요기요","배민","땡겨요","해피포인트"];
 
   var state = { q:"", quick:"", day:"", cat:[], pay:[], ch:[], tag:[], brand:[], sort:"end", deal:"" };
   var DATA = [], UPDATED = "";
@@ -425,6 +430,7 @@
       Array.prototype.forEach.call(list.querySelectorAll(".card"), function(c){ if(openIds[c.getAttribute("data-id")]){ var dt=c.querySelector("details"); if(dt) dt.open=true; } });
     }
     document.getElementById("clearQ").classList.toggle("show", !!state.q);
+    document.getElementById("shareFilter").hidden = !(state.q || state.quick || activeFilterCount()>0) || !!state.deal;
     document.getElementById("sort").value = state.sort;
     buildFilters();
     writeURL();
@@ -472,15 +478,32 @@
   function resetAll(){ state.deal=""; state.quick=""; state.day=""; LIST_KEYS.forEach(function(k){state[k]=[];}); state.q=""; qEl.value=""; render(); }
   document.getElementById("resetBtn").addEventListener("click", resetAll);
   function toast(msg){ var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.remove("show");},1800); }
-  function shareDeal(id){
-    var d = DATA.filter(function(x){return x.id===id;})[0]; if(!d) return;
-    var url = location.origin+location.pathname+"?deal="+encodeURIComponent(id);
-    var text = "🍒 "+d.brand+" "+d.title+(d.end?" (~"+mdShort(d.end)+")":"");
-    if(navigator.share){ navigator.share({title:"체리피커스 할인", text:text, url:url}).catch(function(){}); return; }
+  var BASE = "https://cherrypickerskr.github.io/";
+  function shareLink(title, text, url){
+    if(navigator.share){ navigator.share({title:title, text:text, url:url}).catch(function(){}); return; }
     var full = text+"\n"+url;
     if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(full).then(function(){toast("링크를 복사했어요");},function(){prompt("아래 링크를 복사하세요",url);}); }
     else { prompt("아래 링크를 복사하세요",url); }
   }
+  function shareDeal(id){
+    var d = DATA.filter(function(x){return x.id===id;})[0]; if(!d) return;
+    shareLink("체리피커스 할인", "🍒 "+d.brand+" "+d.title+(d.end?" (~"+mdShort(d.end)+")":""), BASE+"?deal="+encodeURIComponent(id));
+  }
+  function describeFilters(){
+    var parts=[];
+    if(state.day) parts.push(md(nextDateFor(state.day)));
+    ["cat","pay","ch","tag","brand"].forEach(function(k){ if(state[k].length) parts.push(state[k].join("·")); });
+    var q = QUICK.filter(function(o){return o.key===state.quick;})[0]; if(q) parts.push(q.label);
+    if(state.q) parts.push("'"+state.q+"'");
+    return parts.join(" / ");
+  }
+  document.getElementById("sharePage").addEventListener("click", function(){
+    shareLink("체리피커스 할인 찾기", "🍒 지금 쓸 수 있는 외식·카페 할인 모음 — 체리피커스", BASE);
+  });
+  document.getElementById("shareFilter").addEventListener("click", function(){
+    var n = filtered().length;
+    shareLink("체리피커스 할인 찾기", "🍒 "+describeFilters()+" 할인 "+n+"개 — 체리피커스", BASE+location.search);
+  });
   document.getElementById("list").addEventListener("click", function(e){
     if(e.target.closest("[data-reset]")) resetAll();
     var sb = e.target.closest("[data-share]"); if(sb) shareDeal(sb.getAttribute("data-share"));

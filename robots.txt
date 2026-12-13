@@ -1,0 +1,49 @@
+# 체리피커스 할인 찾기 — https://cherrypickerskr.github.io/
+# 할인 데이터의 무단 수집·AI 학습용 크롤링을 허용하지 않습니다.
+
+# 링크 미리보기(카카오톡·Instagram·Threads·X·Slack 등)는 허용
+User-agent: kakaotalk-scrap
+User-agent: facebookexternalhit
+User-agent: Facebot
+User-agent: Twitterbot
+User-agent: Slackbot-LinkExpanding
+User-agent: TelegramBot
+User-agent: Discordbot
+Allow: /
+Disallow: /deals.json
+Disallow: /tools/
+
+# AI 학습·데이터 수집 크롤러 차단
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: meta-externalagent
+User-agent: Applebot-Extended
+User-agent: Amazonbot
+User-agent: cohere-ai
+User-agent: Diffbot
+User-agent: ImagesiftBot
+User-agent: Omgilibot
+User-agent: YouBot
+User-agent: Timpibot
+User-agent: AhrefsBot
+User-agent: SemrushBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: PetalBot
+Disallow: /
+
+# 그 밖의 검색엔진: 첫 화면만 허용, 데이터 파일은 수집 금지
+User-agent: *
+Allow: /$
+Disallow: /deals.json
+Disallow: /tools/
+Disallow: /*?
