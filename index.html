@@ -120,10 +120,32 @@
   .empty b{display:block;font-size:16px;color:var(--ink);margin-bottom:6px}
   footer{padding:18px 0 calc(40px + env(safe-area-inset-bottom));font-size:12.5px;color:var(--muted);line-height:1.6}
   footer p{margin:0 0 6px}
+
+  /* ---------- 캡처 전용 화면 (?capture=1) — 540×675 @2x = 1080×1350 ---------- */
+  body.capture{background:var(--cream)}
+  body.capture .wrap{display:none}
+  #cap{display:none}
+  body.capture #cap{display:flex;flex-direction:column;width:540px;height:675px;padding:26px 26px 20px;overflow:hidden;font-family:"Pretendard Variable",Pretendard,"Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif}
+  .cap-top{display:flex;align-items:center;gap:10px}
+  .cap-top img{width:40px;height:40px;border-radius:50%}
+  .cap-top .nm{font-size:16px;font-weight:800;color:var(--navy)}
+  .cap-top .dt{margin-left:auto;font-size:12.5px;font-weight:800;color:#fff;background:var(--pink);padding:5px 11px;border-radius:999px}
+  .cap-h{margin:16px 0 12px;font-size:27px;line-height:1.25;font-weight:900;letter-spacing:-.03em;color:var(--navy)}
+  .cap-h em{font-style:normal;color:var(--pink)}
+  .cap-list{display:flex;flex-direction:column;gap:7px;flex:1;min-height:0}
+  .cap-row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:9px 12px}
+  .cap-row .b{flex:none;width:86px;font-size:12px;font-weight:800;color:var(--pink);line-height:1.25}
+  .cap-row .t{flex:1;min-width:0;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cap-row .badge{flex:none;font-size:11px;padding:3px 8px}
+  .cap-more{margin-top:8px;text-align:center;font-size:13px;font-weight:700;color:var(--muted)}
+  .cap-foot{margin-top:12px;background:var(--navy);color:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .cap-foot b{font-size:15px;font-weight:800}
+  .cap-foot span{font-size:11.5px;opacity:.8}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
 <body>
+<div id="cap"></div>
 <div class="wrap">
   <header class="top">
     <div class="brandline">
@@ -510,10 +532,29 @@
   });
   document.getElementById("single").addEventListener("click", function(e){ if(e.target.closest("[data-all]")){ state.deal=""; render(); window.scrollTo(0,0); } });
 
+  // ---------- 캡처 전용 화면 ----------
+  function renderCapture(){
+    var p = new URLSearchParams(location.search);
+    var max = Math.min(10, Math.max(3, +p.get("n")||8));
+    var rows = DATA.filter(function(d){ return isActive(d) && !notStarted(d); });
+    rows.sort(function(a,b){ return (a.end||"9999").localeCompare(b.end||"9999") || postNum(b.id)-postNum(a.id); });
+    var shown = rows.slice(0,max), rest = rows.length-shown.length;
+    document.body.classList.add("capture");
+    document.getElementById("cap").innerHTML =
+      '<div class="cap-top"><img src="logo.png" alt=""><span class="nm">체리피커스</span><span class="dt">'+esc(md(TODAY))+' 기준</span></div>'
+      + '<h1 class="cap-h">지금 쓸 수 있는<br>외식·카페 할인 <em>'+rows.length+'개</em></h1>'
+      + '<div class="cap-list">'+shown.map(function(d){
+          return '<div class="cap-row"><span class="b">'+esc(d.brand)+'</span><span class="t">'+esc(d.title)+'</span>'+badge(d)+'</div>';
+        }).join("")+'</div>'
+      + (rest>0?'<div class="cap-more">+ '+rest+'개 더 · 마감 임박순</div>':'')
+      + '<div class="cap-foot"><b>🔍 전체 목록·검색은 프로필 링크에서</b><span>@cherrypickerskr</span></div>';
+  }
+
   // ---------- 데이터 불러오기 ----------
   function start(json){
     DATA = (json.deals||[]).filter(function(d){return d && d.brand && d.title;});
     UPDATED = json.updated||"";
+    if(new URLSearchParams(location.search).get("capture")==="1"){ renderCapture(); return; }
     if(UPDATED) document.getElementById("updated").textContent = "정보 업데이트: "+md(UPDATED);
     readURL();
     document.getElementById("q").value = state.q;
