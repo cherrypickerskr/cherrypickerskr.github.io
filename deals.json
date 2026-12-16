@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-16",
   "deals": [
     {
       "id": "P175",
@@ -858,6 +858,182 @@
         "x": ""
       },
       "checked": "2026-12-14"
+    },
+    {
+      "id": "P184",
+      "brand": "공차",
+      "title": "공차데이 토핑 1종 무료 (12/16 하루)",
+      "category": "카페",
+      "pay": [],
+      "anyone": true,
+      "channel": [
+        "매장"
+      ],
+      "tags": [
+        "증정"
+      ],
+      "start": "2026-12-16",
+      "end": "2026-12-16",
+      "benefits": [
+        "음료에 토핑 1종 무료",
+        "펄·미니펄·알로에·코코넛·화이트펄·밀크폼·치즈폼 중 1종"
+      ],
+      "notes": [
+        "대상 음료·사이즈·참여 매장은 공지에 없음 → 매장에서 확인",
+        "배달·앱 주문 적용은 공지에 없음"
+      ],
+      "source": {
+        "label": "공차 공식",
+        "url": "https://www.instagram.com/gongcha_korea/p/Dg9jNwcBWSb/"
+      },
+      "posts": {
+        "instagram": "",
+        "threads": "",
+        "x": ""
+      },
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "P185",
+      "brand": "크리스피크림",
+      "title": "오리지널 글레이즈드 하프더즌 1+1 (셋째 수요일, 롯데잇츠 회원)",
+      "category": "디저트",
+      "pay": [],
+      "anyone": false,
+      "channel": [
+        "매장"
+      ],
+      "tags": [
+        "1+1",
+        "쿠폰"
+      ],
+      "start": "2026-12-16",
+      "end": "2026-12-16",
+      "benefits": [
+        "오리지널 글레이즈드 하프더즌 1+1",
+        "롯데잇츠 회원가입 → 쿠폰 다운 → 쿠폰 사용"
+      ],
+      "notes": [
+        "롯데잇츠 회원 쿠폰 전용(매월 셋째 수요일)",
+        "가격·진행 매장·구매 수량은 공지에 없음 → 매장·앱에서 확인"
+      ],
+      "source": {
+        "label": "롯데잇츠 크리스피크림 공식",
+        "url": "https://www.lotteeatz.com/event/main/selectEvent/6769"
+      },
+      "posts": {
+        "instagram": "",
+        "threads": "",
+        "x": ""
+      },
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "P186",
+      "brand": "투썸플레이스",
+      "title": "카카오페이머니 3만원 이상 3,000원 즉시할인",
+      "category": "카페",
+      "pay": [
+        "카카오페이"
+      ],
+      "anyone": false,
+      "channel": [
+        "앱"
+      ],
+      "tags": [
+        "가격할인"
+      ],
+      "start": "2026-12-14",
+      "end": "2026-12-18",
+      "benefits": [
+        "3만원 이상 결제 시 3,000원 즉시할인",
+        "투썸하트 앱 + 카카오페이머니 결제 시에만"
+      ],
+      "notes": [
+        "매일 오전 9시 선착순 4,500명, 카카오페이 계정 기준 1인 1회, 예산 소진 시 종료",
+        "매장 POS·키오스크·DT POS 결제 불가, 일부 특수 매장 불가"
+      ],
+      "source": {
+        "label": "투썸플레이스 공식",
+        "url": "https://mo.twosome.co.kr/ev/eventDtl.do?annoSeqNo=261203"
+      },
+      "posts": {
+        "instagram": "",
+        "threads": "",
+        "x": ""
+      },
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "P187",
+      "brand": "또래오래",
+      "title": "추억의 통닭 반 마리 900원 (배민 단독)",
+      "category": "치킨",
+      "pay": [
+        "배민"
+      ],
+      "anyone": false,
+      "channel": [
+        "배달"
+      ],
+      "tags": [
+        "가격할인"
+      ],
+      "start": "2026-12-14",
+      "end": "2026-12-20",
+      "benefits": [
+        "배민에서 단짠치킨 또는 갈반핫반 주문 시 추억의 통닭(반 마리) 900원 추가 구매"
+      ],
+      "notes": [
+        "참여 매장만, 매장별 재고 소진 시 조기 종료 가능",
+        "메뉴 가격·수량·최소 주문·배달비·배민 포장 적용 → 배민 앱에서 확인"
+      ],
+      "source": {
+        "label": "또래오래 공식",
+        "url": "https://www.toreore.com/"
+      },
+      "posts": {
+        "instagram": "",
+        "threads": "",
+        "x": ""
+      },
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "P188",
+      "brand": "요아정",
+      "title": "배민 선착순 최대 5천원 할인",
+      "category": "디저트",
+      "pay": [
+        "배민"
+      ],
+      "anyone": false,
+      "channel": [
+        "배달"
+      ],
+      "tags": [
+        "가격할인"
+      ],
+      "start": "2026-12-14",
+      "end": "2026-12-20",
+      "benefits": [
+        "배민에서 요아정 주문 시 선착순 최대 5,000원 할인",
+        "최소 주문 금액 19,500원"
+      ],
+      "notes": [
+        "'최대' 금액 구간·선착순 수량·오픈 시각 → 배민 앱에서 확인",
+        "배달·포장 범위, 1인 횟수, 대상 메뉴 → 배민 앱에서 확인"
+      ],
+      "source": {
+        "label": "요아정 공식",
+        "url": "https://www.instagram.com/yoajung_official/p/Dgw3amCIQsR/"
+      },
+      "posts": {
+        "instagram": "",
+        "threads": "",
+        "x": ""
+      },
+      "checked": "2026-12-16"
     }
   ]
 }
