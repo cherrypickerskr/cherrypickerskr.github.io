@@ -1,52 +1,96 @@
 #!/usr/bin/env python3
-"""홍보 게시물 이미지 2장 렌더 (1080×1350 JPEG).
+"""홍보 게시물 이미지 1장 렌더 — 할인 찾기 페이지를 한 화면에 담은 스크린샷 (1080×1350 JPEG).
 
-  python3 tools/render_promo.py --mode today|endtoday|end3 --out /home/claude/out/promo_1214 [--n 8]
+  python3 tools/render_promo.py --mode today|endtoday|end3 --out /home/claude/out/promo_1218 \
+      [--cat 버거·토스트] [--brand 롯데리아,KFC] [--q 검색어] [--date 2026-12-18]
 
-1) card.jpg  — 캡처 전용 요약 카드 (?capture=1&mode=..&n=..)
-2) page.jpg  — 실제 페이지 첫 화면 (모드에 맞는 빠른 필터가 눌린 상태)
-저장소 폴더를 로컬 서버(8766)로 띄워서 렌더한다. 필요: pip install playwright && playwright install chromium
+- 실제 페이지(index.html)를 4:5 화면 크기로 열어 page.jpg 한 장을 만든다(2026-12-17 사용자 결정 —
+  예전 요약 카드 card.jpg는 쓰지 않는다).
+- 목록이 화면 안에 다 들어올 때까지 화면 폭을 600 → 760px로 넓힌다(글자는 작아짐).
+  760px에서도 넘치면 경고를 찍는다 → 필터를 좁히거나 모드를 바꾼다.
+- --date: 게시일 기준으로 D-day·'오늘 마감'을 맞춘다(예약 글을 전날 만들 때). 저장소 파일은 건드리지 않고
+  임시 복사본에서 날짜만 바꿔 렌더한다.
+필요: pip install playwright && playwright install chromium
 """
-import argparse, asyncio, pathlib, subprocess, sys, time, urllib.request
+import argparse, asyncio, pathlib, re, shutil, subprocess, sys, tempfile, time, urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PORT = 8766
-QUICK = {"today": "", "endtoday": "quick=endtoday", "end3": "quick=end3"}
+QUICK = {"today": "today", "endtoday": "endtoday", "end3": "end3"}
+WIDTHS = [600, 640, 680, 720, 760]
+OUT_W = 1080
 
-def ensure_server():
-    try:
-        urllib.request.urlopen(f"http://localhost:{PORT}/index.html", timeout=2); return None
-    except Exception:
-        p = subprocess.Popen([sys.executable, "-m", "http.server", str(PORT)], cwd=ROOT,
-                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        time.sleep(1.2); return p
+def prepare_site(date):
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="promo_site_"))
+    for name in ("index.html", "deals.json", "logo.png", "favicon.png", "apple-touch-icon.png"):
+        if (ROOT / name).exists():
+            shutil.copy(ROOT / name, tmp / name)
+    if date:
+        html = (tmp / "index.html").read_text(encoding="utf-8")
+        new = html.replace("var TODAY = todayKST();", f"var TODAY = '{date}';", 1)
+        if new == html:
+            sys.exit("❌ index.html에서 'var TODAY = todayKST();'를 못 찾음 — --date 없이 게시일 0시 이후에 렌더하세요")
+        (tmp / "index.html").write_text(new, encoding="utf-8")
+    return tmp
 
-async def render(mode, out, n):
+def start_server(root):
+    p = subprocess.Popen([sys.executable, "-m", "http.server", str(PORT)], cwd=root,
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    time.sleep(1.2)
+    return p
+
+async def render(args, out):
     from playwright.async_api import async_playwright
+    params = {"quick": QUICK[args.mode]}
+    if args.cat: params["cat"] = args.cat
+    if args.brand: params["brand"] = args.brand
+    if args.q: params["q"] = args.q
+    url = f"http://localhost:{PORT}/index.html?" + urllib.parse.urlencode(params)
     out.mkdir(parents=True, exist_ok=True)
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        pg = await b.new_page(viewport={"width": 540, "height": 675}, device_scale_factor=2)
-        await pg.goto(f"http://localhost:{PORT}/index.html?capture=1&mode={mode}&n={n}", wait_until="networkidle")
-        await pg.screenshot(path=str(out / "card.jpg"), type="jpeg", quality=92)
-        head = (await pg.inner_text(".cap-h")).replace("\n", " ")
-        rows = await pg.eval_on_selector_all(".cap-row", "els=>els.map(e=>e.innerText.replace(/\\n/g,' | '))")
-        pg2 = await b.new_page(viewport={"width": 432, "height": 540}, device_scale_factor=2.5)
-        q = QUICK.get(mode, "")
-        await pg2.goto(f"http://localhost:{PORT}/index.html" + (f"?{q}" if q else ""), wait_until="networkidle")
-        await pg2.screenshot(path=str(out / "page.jpg"), type="jpeg", quality=92)
+        chosen = None
+        for w in WIDTHS:
+            h = round(w * 1.25)
+            pg = await b.new_page(viewport={"width": w, "height": h}, device_scale_factor=OUT_W / w)
+            await pg.goto(url, wait_until="networkidle")
+            await pg.wait_for_timeout(600)
+            bottom = await pg.evaluate("(()=>{const l=document.getElementById('list');const k=l&&l.lastElementChild;return k?Math.ceil(k.getBoundingClientRect().bottom):0})()")
+            if bottom and bottom <= h - 8:
+                chosen = (w, h, pg); break
+            await pg.close()
+        if not chosen:
+            w = WIDTHS[-1]; h = round(w * 1.25)
+            pg = await b.new_page(viewport={"width": w, "height": h}, device_scale_factor=OUT_W / w)
+            await pg.goto(url, wait_until="networkidle"); await pg.wait_for_timeout(600)
+            chosen = (w, h, pg)
+            print("⚠️ 목록이 한 화면에 다 안 들어감 — 필터를 좁히거나 모드를 바꾸세요")
+        w, h, pg = chosen
+        await pg.screenshot(path=str(out / "page.jpg"), type="jpeg", quality=92)
+        count = (await pg.inner_text("#count")).strip()
+        rows = await pg.evaluate("""[...document.querySelectorAll('#list > *')].map(e=>e.innerText.split('\\n').map(s=>s.trim()).filter(Boolean).slice(0,3).join(' | '))""")
         await b.close()
-    print("제목:", head)
+    print("주소 조건:", params)
+    print(f"화면 폭: {w}px (1080×1350 저장)")
+    print("개수:", count)
     for r in rows: print(" -", r)
-    print("저장:", out / "card.jpg", out / "page.jpg")
+    print("저장:", out / "page.jpg")
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", default="today", choices=list(QUICK))
     ap.add_argument("--out", required=True)
-    ap.add_argument("--n", type=int, default=8)
+    ap.add_argument("--cat", default="", help="분류 필터 (예: 버거·토스트, 카페)")
+    ap.add_argument("--brand", default="", help="브랜드 필터, 쉼표로 여러 개")
+    ap.add_argument("--q", default="", help="검색어")
+    ap.add_argument("--date", default="", help="기준 날짜 YYYY-MM-DD (예약 글용)")
     a = ap.parse_args()
-    srv = ensure_server()
-    try: asyncio.run(render(a.mode, pathlib.Path(a.out), a.n))
+    if a.date and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", a.date):
+        sys.exit("❌ --date는 YYYY-MM-DD")
+    site = prepare_site(a.date)
+    srv = start_server(site)
+    try:
+        asyncio.run(render(a, pathlib.Path(a.out)))
     finally:
-        if srv: srv.terminate()
+        srv.terminate()
+        shutil.rmtree(site, ignore_errors=True)
