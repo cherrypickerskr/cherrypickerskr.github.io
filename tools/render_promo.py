@@ -4,7 +4,8 @@
   python3 tools/render_promo.py --mode today|endtoday|end3 --out /home/claude/out/promo_1218 \
       [--cat 버거·토스트] [--brand 롯데리아,KFC] [--q 검색어] [--date 2026-12-18]
 
-- 실제 페이지(index.html)를 4:5 화면 크기로 열어 page.jpg 한 장을 만든다(2026-12-17 사용자 결정 —
+- 실제 페이지(index.html?shot=1)를 4:5 화면 크기로 열어 page.jpg 한 장을 만든다. shot=1이면 화면 맨 아래에
+  @cherrypickerskr·프로필 링크 안내 띠가 붙는다(평소 방문자에게는 안 보임)(2026-12-17 사용자 결정 —
   예전 요약 카드 card.jpg는 쓰지 않는다).
 - 목록이 화면 안에 다 들어올 때까지 화면 폭을 600 → 760px로 넓힌다(글자는 작아짐).
   760px에서도 넘치면 경고를 찍는다 → 필터를 좁히거나 모드를 바꾼다.
@@ -41,7 +42,7 @@ def start_server(root):
 
 async def render(args, out):
     from playwright.async_api import async_playwright
-    params = {"quick": QUICK[args.mode]}
+    params = {"shot": "1", "quick": QUICK[args.mode]}
     if args.cat: params["cat"] = args.cat
     if args.brand: params["brand"] = args.brand
     if args.q: params["q"] = args.q
@@ -55,8 +56,8 @@ async def render(args, out):
             pg = await b.new_page(viewport={"width": w, "height": h}, device_scale_factor=OUT_W / w)
             await pg.goto(url, wait_until="networkidle")
             await pg.wait_for_timeout(600)
-            bottom = await pg.evaluate("(()=>{const l=document.getElementById('list');const k=l&&l.lastElementChild;return k?Math.ceil(k.getBoundingClientRect().bottom):0})()")
-            if bottom and bottom <= h - 8:
+            bottom, band = await pg.evaluate("(()=>{const l=document.getElementById('list');const k=l&&l.lastElementChild;const s=document.getElementById('shotband');return [k?Math.ceil(k.getBoundingClientRect().bottom):0, s?Math.floor(s.getBoundingClientRect().top):h]})()".replace('h]', f'{h}]'))
+            if bottom and bottom <= band - 8:
                 chosen = (w, h, pg); break
             await pg.close()
         if not chosen:
@@ -70,7 +71,7 @@ async def render(args, out):
         count = (await pg.inner_text("#count")).strip()
         rows = await pg.evaluate("""[...document.querySelectorAll('#list > *')].map(e=>e.innerText.split('\\n').map(s=>s.trim()).filter(Boolean).slice(0,3).join(' | '))""")
         await b.close()
-    print("주소 조건:", params)
+    print("주소 조건:", {k:v for k,v in params.items() if k!='shot'}, '+ 하단 띠(shot=1)')
     print(f"화면 폭: {w}px (1080×1350 저장)")
     print("개수:", count)
     for r in rows: print(" -", r)

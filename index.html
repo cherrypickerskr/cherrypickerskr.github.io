@@ -11,7 +11,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  if (location.hostname === 'cherrypickerskr.github.io' && !/[?&]capture=1/.test(location.search)) {
+  if (location.hostname === 'cherrypickerskr.github.io' && !/[?&](capture|shot)=1/.test(location.search)) {
     gtag('config', 'G-2WKJFF7MXX');
   } else { window.__noTrack = true; }
 </script>
@@ -192,10 +192,22 @@
   .sheet .btns .main{grid-column:1/-1;background:var(--navy);border-color:var(--navy);color:#fff}
   .sheet .close{display:block;width:100%;margin-top:8px;height:40px;border:0;background:none;color:var(--muted);font-weight:700;cursor:pointer}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  /* ---------- 홍보 스크린샷 전용 하단 띠 (?shot=1) — 평소 방문자에게는 안 보임 ---------- */
+  #shotband{display:none}
+  body.shot #shotband{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:70;align-items:center;gap:12px;background:var(--navy);color:#fff;border-radius:16px;padding:11px 16px;box-shadow:0 4px 14px rgba(22,34,77,.18)}
+  body.shot .toast, body.shot footer{display:none}
+  #shotband img{width:38px;height:38px;border-radius:50%;flex:none;background:#fff}
+  #shotband .who{display:flex;flex-direction:column;gap:2px;min-width:0}
+  #shotband .who b{font-size:15px;font-weight:800;letter-spacing:-.01em}
+  #shotband .who span{font-size:11px;opacity:.8}
+  #shotband .go{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
+  #shotband .go b{font-size:14px;font-weight:800;color:#FFC9DA}
+  #shotband .go span{font-size:11px;opacity:.8}
 </style>
 </head>
 <body>
 <div id="cap"></div>
+<div id="shotband" aria-hidden="true"><img src="logo.png" alt=""><div class="who"><b>@cherrypickerskr</b><span>Instagram · Threads · X</span></div><div class="go"><b>🔍 할인 모음은 프로필 링크에서</b><span>cherrypickerskr.github.io</span></div></div>
 <div class="wrap">
   <header class="top">
     <div class="brandline">
@@ -346,7 +358,8 @@
     state.deal = p.get("deal")||"";
     LIST_KEYS.forEach(function(k){ var v=p.get(k); state[k]= v? v.split(",").filter(Boolean):[]; });
     // 아무 조건 없이 들어오면 기본값은 '오늘 쓸 수 있는' (주소에는 남기지 않음)
-    var keys = []; p.forEach(function(v,k){ keys.push(k); });
+    var keys = []; p.forEach(function(v,k){ if(k!=="shot") keys.push(k); });
+    if(p.get("shot")==="1") document.body.classList.add("shot");
     var viewAll = p.get("view")==="all";
     state.defaultDay = keys.length===0 || (viewAll && keys.length===1);
     if(state.defaultDay && !viewAll) state.day = WEEK[dow(TODAY)];
