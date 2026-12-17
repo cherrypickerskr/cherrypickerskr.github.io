@@ -1034,6 +1034,41 @@
         "x": "2133328822644998414"
       },
       "checked": "2026-12-16"
+    },
+    {
+      "id": "P183",
+      "brand": "KFC",
+      "title": "단, 일주일! 징거 3,900원",
+      "category": "버거·토스트",
+      "pay": [],
+      "anyone": true,
+      "channel": [
+        "매장",
+        "앱"
+      ],
+      "tags": [
+        "가격할인"
+      ],
+      "start": "2026-12-15",
+      "end": "2026-12-21",
+      "benefits": [
+        "징거(단품) 3,900원 (정상가 5,900원)",
+        "탄산음료(M) 추가 +1,000원"
+      ],
+      "notes": [
+        "매장·KFC 앱(징거벨) 주문, 1회(장바구니당) 최대 2개",
+        "단체주문·제외 매장 16곳 미적용, 딜리버리 적용은 공지에 없음 → 앱에서 확인"
+      ],
+      "source": {
+        "label": "KFC 공식",
+        "url": "https://www.kfckorea.com/promotion/promotionList/detail/1141"
+      },
+      "posts": {
+        "instagram": "Dg8zaw9g3iG",
+        "threads": "Dg8zLMACEwP",
+        "x": "2132641604276261012"
+      },
+      "checked": "2026-12-17"
     }
   ]
 }
