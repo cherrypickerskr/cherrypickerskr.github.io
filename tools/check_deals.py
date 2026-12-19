@@ -5,6 +5,8 @@
   python3 tools/check_deals.py            # 검사만
   python3 tools/check_deals.py --prune    # 마감 후 7일 지난 항목을 지우고 저장
 
+end(종료일)는 비워 둘 수 있다 — 상시형 딜. 자동 정리 대상이 아니라 목록만 알려 준다.
+
 허용 값 밖의 표기(예: 'Npay'), 날짜 형식 오류, ID 중복, 필수 필드 누락을 찾는다.
 문제가 있으면 종료 코드 1.
 """
@@ -20,7 +22,9 @@ ALLOWED = {
     "tags": {"가격할인", "쿠폰", "적립", "증정", "1+1", "사전예약", "요일할인", "주류"},
     "weekdays": {"일", "월", "화", "수", "목", "금", "토"},
 }
-REQUIRED = ["id", "brand", "title", "category", "channel", "end", "benefits", "checked"]
+REQUIRED = ["id", "brand", "title", "category", "channel", "benefits", "checked"]
+# end는 선택: 종료일 공지가 없는 상시형 딜은 end를 비워 둔다 (페이지는 마감 배지 없이 계속 진행 중으로 보여 줌,
+# --prune 대상이 아니므로 checked 날짜로 주기적으로 다시 확인)
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 KEEP_DAYS_AFTER_END = 7
 
@@ -68,6 +72,10 @@ def main():
             print(" -", e)
     else:
         print("✅ 검사 통과 (%d개)" % len(deals))
+
+    no_end = [d.get("id", "?") for d in deals if not d.get("end")]
+    if no_end:
+        print("ℹ️ 종료일 없는 딜 %d개 (%s) — 자동 정리 안 됨, checked 날짜 보고 다시 확인" % (len(no_end), ", ".join(no_end)))
 
     if old:
         ids = ", ".join(d.get("id", "?") for d in old)
