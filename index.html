@@ -299,7 +299,7 @@
   var TAG_ORDER = ["가격할인","쿠폰","적립","증정","1+1","사전예약","요일할인","주류","신규가입"];
   var PAY_ORDER = ["네이버페이","카카오페이","토스페이","당근페이","페이코","요기요","배민","땡겨요","해피포인트"];
 
-  var state = { q:"", quick:"", day:"", cat:[], pay:[], ch:[], tag:[], brand:[], sort:"end", deal:"" };
+  var state = { q:"", quick:"", day:"", cat:[], pay:[], ch:[], tag:[], brand:[], sort:"end", deal:"", ids:[] };
   var DATA = [], UPDATED = "";
 
   // ---------- 통계 이벤트 ----------
@@ -360,6 +360,8 @@
     // 아무 조건 없이 들어오면 기본값은 '오늘 쓸 수 있는' (주소에는 남기지 않음)
     var keys = []; p.forEach(function(v,k){ if(k!=="shot") keys.push(k); });
     if(p.get("shot")==="1") document.body.classList.add("shot");
+    // 홍보 스크린샷 전용: shot=1일 때만 ids=P160,P195… 목록의 딜만 보여 준다(통합글 캡처용, 평소 화면은 그대로)
+    state.ids = (p.get("shot")==="1" && p.get("ids")) ? p.get("ids").split(",").filter(Boolean) : [];
     var viewAll = p.get("view")==="all";
     state.defaultDay = keys.length===0 || (viewAll && keys.length===1);
     if(state.defaultDay && !viewAll) state.day = WEEK[dow(TODAY)];
@@ -407,6 +409,7 @@
     var out = DATA.filter(function(d){
       if(!isActive(d)) return false;
       if(!matchQuick(d)) return false;
+      if(state.ids.length && state.ids.indexOf(d.id)<0) return false;
       if(dayDate && !usableOn(d,dayDate)) return false;
       if(state.cat.length && state.cat.indexOf(d.category)<0) return false;
       if(!anyOf(state.pay, d.pay)) return false;

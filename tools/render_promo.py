@@ -3,6 +3,7 @@
 
   python3 tools/render_promo.py --mode today|endtoday|end3 --out /home/claude/out/promo_1218 \
       [--cat 버거·토스트] [--brand 롯데리아,KFC] [--q 검색어] [--date 2026-12-18]
+  python3 tools/render_promo.py --ids P160,P195,P193 --out … [--date …]   # 통합글: 그 딜만 (2026-12-21)
 
 - 실제 페이지(index.html?shot=1)를 4:5 화면 크기로 열어 page.jpg 한 장을 만든다. shot=1이면 화면 맨 아래에
   @cherrypickerskr·프로필 링크 안내 띠가 붙는다(평소 방문자에게는 안 보임)(2026-12-17 사용자 결정 —
@@ -42,7 +43,9 @@ def start_server(root):
 
 async def render(args, out):
     from playwright.async_api import async_playwright
-    params = {"shot": "1", "quick": QUICK[args.mode]}
+    params = {"shot": "1"}
+    if args.ids: params["ids"] = args.ids   # 통합글 캡처: 이 딜만 (빠른 필터 없이)
+    else: params["quick"] = QUICK[args.mode]
     if args.cat: params["cat"] = args.cat
     if args.brand: params["brand"] = args.brand
     if args.q: params["q"] = args.q
@@ -84,6 +87,7 @@ if __name__ == "__main__":
     ap.add_argument("--cat", default="", help="분류 필터 (예: 버거·토스트, 카페)")
     ap.add_argument("--brand", default="", help="브랜드 필터, 쉼표로 여러 개")
     ap.add_argument("--q", default="", help="검색어")
+    ap.add_argument("--ids", default="", help="통합글 캡처용 딜 id, 쉼표로 여러 개 (주면 --mode 무시)")
     ap.add_argument("--date", default="", help="기준 날짜 YYYY-MM-DD (예약 글용)")
     a = ap.parse_args()
     if a.date and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", a.date):
