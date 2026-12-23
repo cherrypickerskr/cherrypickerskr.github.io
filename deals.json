@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-23",
   "deals": [
     {
       "id": "P175",
@@ -184,38 +184,6 @@
       "checked": "2026-12-10"
     },
     {
-      "id": "P166",
-      "brand": "맥도날드",
-      "title": "앱 쿠폰 더블 불고기 버거 3,000원·스낵랩 1,800원",
-      "category": "버거·토스트",
-      "pay": [],
-      "anyone": true,
-      "channel": [
-        "앱"
-      ],
-      "tags": [
-        "쿠폰"
-      ],
-      "start": "2026-12-08",
-      "end": "2026-12-14",
-      "benefits": [
-        "더블 불고기 버거 3,000원",
-        "(M오더 전용) 맥스파이시 상하이 버거 3,900원",
-        "베이컨 토마토 디럭스 + 불고기 버거 또는 치즈버거 택1 6,000원",
-        "치킨 모짜렐라 스낵랩 1,800원 · 애플파이 2개 2,100원 · 슈슈 버거 세트 5,200원"
-      ],
-      "notes": [
-        "맥도날드 앱 쿠폰함의 쿠폰으로 사용",
-        "매장·드라이브스루·배달 사용 범위와 1인 횟수는 앱에서 확인"
-      ],
-      "source": {
-        "label": "맥도날드 앱",
-        "url": ""
-      },
-      "posts": {},
-      "checked": "2026-12-07"
-    },
-    {
       "id": "P161",
       "brand": "멕시카나",
       "title": "앱에서 치킨 사면 치필링 반 마리 증정 + 포장 5,000원 할인",
@@ -360,44 +328,6 @@
         "x": "2125469531145384269"
       },
       "checked": "2026-11-25"
-    },
-    {
-      "id": "P123-배라",
-      "brand": "배스킨라빈스",
-      "title": "크리스마스 아이스크림 케이크 사전예약 최대 42%",
-      "category": "베이커리·케이크",
-      "pay": [
-        "해피포인트"
-      ],
-      "anyone": true,
-      "channel": [
-        "앱"
-      ],
-      "tags": [
-        "사전예약"
-      ],
-      "start": "2026-11-19",
-      "end": "2026-12-15",
-      "benefits": [
-        "케이크 사전예약 시 최대 23% 할인",
-        "+ 해피포인트플러스 결제 시 최대 14% OFF & 해피포인트 5% 적립 (15,000원 이상 주문 시 5천원 OFF, 매일 오전 9시 30분 선착순 3,000명, ID당 1일 1회)",
-        "또는 제휴카드(Npay·NHpay·신한SOL페이·KB페이) 결제 시 최대 6% 할인 & 1% 적립 (15,000원 이상 주문 시 2천원 OFF, 매일 오전 9시 30분 선착순 200명)"
-      ],
-      "notes": [
-        "최대 42%는 사전예약 할인에 해피포인트플러스 결제 혜택(할인·적립)을 더한 수치예요",
-        "해피오더·배라앱 사전예약, 픽업 12/21~12/25",
-        "타쿠폰·타행사·제휴할인 중복 불가, 일부 점포 행사 제외"
-      ],
-      "source": {
-        "label": "배스킨라빈스 공식",
-        "url": "https://www.baskinrobbins.co.kr/play/event/view.php?seq=650"
-      },
-      "posts": {
-        "instagram": "DgD1A8pHwLn",
-        "threads": "DgD1AJEANil",
-        "x": "2124623967013273774"
-      },
-      "checked": "2026-12-14"
     },
     {
       "id": "P123-파바",
@@ -1369,9 +1299,9 @@
         "url": "https://www.momstouch.co.kr/promotion/view.php?idx=365"
       },
       "posts": {
-        "instagram": "",
-        "threads": "",
-        "x": ""
+        "instagram": "DhMm_PugMID",
+        "threads": "DhNKTGXkU4J",
+        "x": "2134944468671631856"
       },
       "checked": "2026-12-21"
     },
@@ -1405,9 +1335,9 @@
         "url": "https://www.burgerking.co.kr/event/detail/1854"
       },
       "posts": {
-        "instagram": "",
-        "threads": "",
-        "x": ""
+        "instagram": "DhMnKJPACvR",
+        "threads": "DhNNo59iJ7m",
+        "x": "2134952015931589021"
       },
       "checked": "2026-12-21"
     },
@@ -1444,9 +1374,9 @@
         "url": "https://www.baskinrobbins.co.kr/play/event/view.php?seq=677"
       },
       "posts": {
-        "instagram": "",
-        "threads": "",
-        "x": ""
+        "instagram": "DhMnRq-gKtH",
+        "threads": "DhNRLcqiH-c",
+        "x": "2134959570661396984"
       },
       "checked": "2026-12-21"
     },
@@ -1480,9 +1410,9 @@
         "url": "https://popeyes.co.kr/event/76"
       },
       "posts": {
-        "instagram": "",
-        "threads": "",
-        "x": ""
+        "instagram": "DhMnZfugEzk",
+        "threads": "DhNUg7fCSH7",
+        "x": "2134967125772997047"
       },
       "checked": "2026-12-21"
     },
@@ -1515,11 +1445,236 @@
         "url": "https://www.instagram.com/p/DhMQot7uVLY/"
       },
       "posts": {
+        "instagram": "DhMnjDcAsPy",
+        "threads": "DhNX9UIEww-",
+        "x": "2134974671862833201"
+      },
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "P205",
+      "brand": "한스케익",
+      "title": "네이버페이 50% 즉시 적립, 1인 최대 3만원",
+      "category": "베이커리·케이크",
+      "pay": [
+        "네이버페이"
+      ],
+      "anyone": false,
+      "channel": [
+        "매장"
+      ],
+      "tags": [
+        "적립"
+      ],
+      "weekdays": [],
+      "start": "2026-12-18",
+      "end": "2026-12-24",
+      "benefits": [
+        "네이버페이 포인트·머니로 1만원 이상 결제 시 50% 즉시 적립",
+        "적립 한도 1인 최대 3만원"
+      ],
+      "notes": [
+        "카드 결제·네이버 예약 결제는 적립 제외",
+        "코엑스점, 일부 특수·입점 매장 제외",
+        "조기 종료될 수 있음"
+      ],
+      "source": {
+        "label": "한스케익 공식",
+        "url": "https://www.instagram.com/p/Dg9W-RRz-sJ/"
+      },
+      "posts": {
+        "instagram": "DhSfCCagmqh",
+        "threads": "DhSfIe2n0Ub",
+        "x": "2135693766732488938"
+      },
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "P206",
+      "brand": "파리바게뜨·배스킨라빈스",
+      "title": "해피포인트 X-DAY 케이크 50% 쿠폰",
+      "category": "베이커리·케이크",
+      "pay": [
+        "해피포인트"
+      ],
+      "anyone": false,
+      "channel": [
+        "매장"
+      ],
+      "tags": [
+        "쿠폰"
+      ],
+      "weekdays": [],
+      "start": "2026-12-22",
+      "end": "2026-12-25",
+      "benefits": [
+        "파리바게뜨 홀리데이 케이크 50%, 최대 1.5만원",
+        "배스킨라빈스 X-MAS 케이크 1만원 이상 50%, 최대 1만원"
+      ],
+      "notes": [
+        "해피포인트플러스 결제 전용 쿠폰(계좌 연결 필요)",
+        "선착순이라 소진됐을 수 있음 → 해피포인트 앱에서 확인",
+        "기간 내 1회, 일부 매장 제외"
+      ],
+      "source": {
+        "label": "해피포인트 공식",
+        "url": "https://www.instagram.com/p/DhRg_etEqW3/"
+      },
+      "posts": {
+        "instagram": "DhShjyLg5ZI",
+        "threads": "DhShmP6j2fY",
+        "x": "2135699445945901178"
+      },
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "P207",
+      "brand": "이차돌",
+      "title": "5만원 이상 주문 시 2만원 할인",
+      "category": "식사",
+      "pay": [],
+      "anyone": false,
+      "channel": [
+        "매장"
+      ],
+      "tags": [
+        "쿠폰"
+      ],
+      "weekdays": [],
+      "start": "2026-12-22",
+      "end": "2026-12-26",
+      "benefits": [
+        "5만원 이상 주문 시 2만원 즉시 할인",
+        "카카오톡 '이차돌' 채널 추가 후 쿠폰 다운로드"
+      ],
+      "notes": [
+        "매장 식사만(포장·배달 제외), 테이블당 1장, 분할결제·중복 불가",
+        "진해남문·김해장유·안산라성·대화역점 미참여",
+        "조기 종료될 수 있음"
+      ],
+      "source": {
+        "label": "이차돌 공식",
+        "url": "https://pf.kakao.com/_xmwufC/posts"
+      },
+      "posts": {
         "instagram": "",
         "threads": "",
         "x": ""
       },
-      "checked": "2026-12-21"
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "P208",
+      "brand": "뚜레쥬르",
+      "title": "네이버페이 3만원 이상 1.5만원 즉시 적립",
+      "category": "베이커리·케이크",
+      "pay": [
+        "네이버페이"
+      ],
+      "anyone": false,
+      "channel": [
+        "매장"
+      ],
+      "tags": [
+        "적립"
+      ],
+      "weekdays": [],
+      "start": "2026-12-24",
+      "end": "2026-12-25",
+      "benefits": [
+        "네이버페이 포인트·머니로 3만원 이상 전액 결제 시 1.5만원 즉시 적립"
+      ],
+      "notes": [
+        "1인 1회, 카드 결제 불가",
+        "다른 쿠폰·행사·통신사 할인과 중복 불가",
+        "일부 특수 매장 제외, 조기 종료될 수 있음"
+      ],
+      "source": {
+        "label": "뚜레쥬르 공식",
+        "url": "https://www.tlj.co.kr/community/event_tpl/view.asp?eventkey=921"
+      },
+      "posts": {
+        "instagram": "",
+        "threads": "",
+        "x": ""
+      },
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "P209",
+      "brand": "파파이스",
+      "title": "하루종일 치킨 1+1",
+      "category": "치킨",
+      "pay": [],
+      "anyone": true,
+      "channel": [
+        "매장",
+        "포장"
+      ],
+      "tags": [
+        "1+1"
+      ],
+      "weekdays": [],
+      "start": "2026-12-23",
+      "end": "2026-12-31",
+      "benefits": [
+        "치킨 1+1(매장 운영 시간)",
+        "앱 쿠폰 사용 시 콜라 500원",
+        "생맥주 1,500원(매장 취식만)"
+      ],
+      "notes": [
+        "배달 제외, 앱 주문 적용은 매장에서 확인",
+        "맥주는 안산중앙점·송파역점 제외",
+        "재고 소진 시 조기 종료될 수 있음"
+      ],
+      "source": {
+        "label": "파파이스 공식",
+        "url": "https://www.popeyes.co.kr/event/80"
+      },
+      "posts": {
+        "instagram": "",
+        "threads": "",
+        "x": ""
+      },
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "P210",
+      "brand": "파스쿠찌",
+      "title": "3만원 이상 홀케이크 1만원 할인",
+      "category": "베이커리·케이크",
+      "pay": [
+        "해피포인트"
+      ],
+      "anyone": false,
+      "channel": [
+        "매장"
+      ],
+      "tags": [
+        "쿠폰"
+      ],
+      "weekdays": [],
+      "start": "2026-12-18",
+      "end": "2026-12-31",
+      "benefits": [
+        "3만원 이상 홀케이크 구매 시 1만원 할인",
+        "할인쿠폰 사용 고객에게 아메리카노(R) 쿠폰(2027/1/15 발급 예정)"
+      ],
+      "notes": [
+        "해피앱 쿠폰 다운로드 후 사용",
+        "선착순 소진 시 종료 → 해피앱에서 확인",
+        "일부 매장 제외, 중복 불가"
+      ],
+      "source": {
+        "label": "해피포인트 공식",
+        "url": "https://www.instagram.com/p/DhSKu9QkvRE/"
+      },
+      "posts": {
+        "instagram": "",
+        "threads": "",
+        "x": ""
+      },
+      "checked": "2026-12-23"
     }
   ]
 }
