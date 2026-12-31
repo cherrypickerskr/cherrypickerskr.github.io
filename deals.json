@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2027-01-01",
   "deals": [
     {
       "id": "P175",
@@ -221,40 +221,6 @@
         "x": "2125469531145384269"
       },
       "checked": "2026-11-25"
-    },
-    {
-      "id": "P123-뚜레쥬르",
-      "brand": "뚜레쥬르",
-      "title": "앱 홀리데이 케이크 35종 사전예약 최대 30%",
-      "category": "베이커리·케이크",
-      "pay": [],
-      "anyone": true,
-      "channel": [
-        "앱"
-      ],
-      "tags": [
-        "사전예약"
-      ],
-      "start": "",
-      "end": "2026-12-22",
-      "benefits": [
-        "뚜레쥬르 앱 홀리데이 케이크 35종 최대 30%",
-        "30만원 이상 단체 주문 5% 추가"
-      ],
-      "notes": [
-        "결제수단·회원 조건은 앱에서 확인",
-        "픽업 12/18~12/25"
-      ],
-      "source": {
-        "label": "뚜레쥬르 공식",
-        "url": ""
-      },
-      "posts": {
-        "instagram": "DgD1A8pHwLn",
-        "threads": "DgD1AJEANil",
-        "x": "2124623967013273774"
-      },
-      "checked": "2026-11-23"
     },
     {
       "id": "P193",
@@ -481,41 +447,6 @@
       "checked": "2026-12-20"
     },
     {
-      "id": "P200",
-      "brand": "맘스터치",
-      "title": "싸이버거+통새우버거 2개 6,800원",
-      "category": "버거·토스트",
-      "pay": [],
-      "anyone": true,
-      "channel": [
-        "매장",
-        "포장"
-      ],
-      "tags": [
-        "가격할인"
-      ],
-      "start": "2026-12-21",
-      "end": "2026-12-24",
-      "benefits": [
-        "싸이버거(단품)+통새우버거(단품) 동시 구매 시 9,300원 → 6,800원 (2,500원 할인)"
-      ],
-      "notes": [
-        "매장 방문·포장만 (배달앱·맘스터치앱·전화 주문 불가)",
-        "일부 매장 미판매 → 홈페이지 팝업에서 행사 매장 확인, 조기 종료 가능",
-        "1인 구매 수량은 공지에 없음 → 매장에서 확인"
-      ],
-      "source": {
-        "label": "맘스터치 공식",
-        "url": "https://www.momstouch.co.kr/promotion/view.php?idx=365"
-      },
-      "posts": {
-        "instagram": "DhMm_PugMID",
-        "threads": "DhNKTGXkU4J",
-        "x": "2134944468671631856"
-      },
-      "checked": "2026-12-21"
-    },
-    {
       "id": "P201",
       "brand": "버거킹",
       "title": "버거 2개 6,000원 · 2개 7,000원",
@@ -658,44 +589,6 @@
         "instagram": "DhMnjDcAsPy",
         "threads": "DhNX9UIEww-",
         "x": "2134974671862833201"
-      },
-      "checked": "2026-12-23"
-    },
-    {
-      "id": "P205",
-      "brand": "한스케익",
-      "title": "네이버페이 50% 즉시 적립, 1인 최대 3만원",
-      "category": "베이커리·케이크",
-      "pay": [
-        "네이버페이"
-      ],
-      "anyone": false,
-      "channel": [
-        "매장"
-      ],
-      "tags": [
-        "적립"
-      ],
-      "weekdays": [],
-      "start": "2026-12-18",
-      "end": "2026-12-24",
-      "benefits": [
-        "네이버페이 포인트·머니로 1만원 이상 결제 시 50% 즉시 적립",
-        "적립 한도 1인 최대 3만원"
-      ],
-      "notes": [
-        "카드 결제·네이버 예약 결제는 적립 제외",
-        "코엑스점, 일부 특수·입점 매장 제외",
-        "조기 종료될 수 있음"
-      ],
-      "source": {
-        "label": "한스케익 공식",
-        "url": "https://www.instagram.com/p/Dg9W-RRz-sJ/"
-      },
-      "posts": {
-        "instagram": "DhSfCCagmqh",
-        "threads": "DhSfIe2n0Ub",
-        "x": "2135693766732488938"
       },
       "checked": "2026-12-23"
     },
@@ -1451,9 +1344,9 @@
         "url": "https://www.pji.co.kr/event/ongoing/9655"
       },
       "posts": {
-        "instagram": "",
-        "threads": "",
-        "x": ""
+        "instagram": "DheZ7KFgW14",
+        "threads": "DhhtLeBCN0S",
+        "x": "2137836035081920970"
       },
       "checked": "2026-12-28"
     },
@@ -1489,9 +1382,9 @@
         "url": "https://www.tlj.co.kr/community/event_tpl/view.asp?eventkey=922"
       },
       "posts": {
-        "instagram": "",
-        "threads": "",
-        "x": ""
+        "instagram": "DhhZkP5A8pg",
+        "threads": "DhlrNH-D4_i",
+        "x": "2138394711744258428"
       },
       "checked": "2026-12-29"
     },
@@ -1602,9 +1495,9 @@
         "url": ""
       },
       "posts": {
-        "instagram": "",
-        "threads": "",
-        "x": ""
+        "instagram": "DhhavfMgFt8",
+        "threads": "DhhwmgvD_Yq",
+        "x": "2137843567586386394"
       },
       "checked": "2026-12-29"
     },
@@ -1639,9 +1532,9 @@
         "url": ""
       },
       "posts": {
-        "instagram": "",
-        "threads": "",
-        "x": ""
+        "instagram": "Dhh0FMRH0nD",
+        "threads": "Dhh0GVnDnxu",
+        "x": "2137851124518453750"
       },
       "checked": "2026-12-29"
     },
@@ -1678,11 +1571,239 @@
         "url": ""
       },
       "posts": {
+        "instagram": "DhjGe9hHxir",
+        "threads": "DhjGe1hCmQU",
+        "x": "2138032323849236790"
+      },
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "P236",
+      "brand": "던킨",
+      "title": "매주 금요일 글레이즈드 12팩 17,900원 (21% 할인)",
+      "category": "디저트",
+      "pay": [],
+      "anyone": true,
+      "channel": [
+        "매장"
+      ],
+      "tags": [
+        "가격할인",
+        "요일할인"
+      ],
+      "weekdays": [
+        "금"
+      ],
+      "start": "2027-01-01",
+      "end": "2027-06-25",
+      "benefits": [
+        "페이머스 글레이즈드 12팩 17,900원 (21%)",
+        "페이머스 글레이즈드 6팩 9,900원 (13%)"
+      ],
+      "notes": [
+        "매장 당일 현장 구매만, 한정 수량 소진 시 종료",
+        "다른 행사·쿠폰·제휴 할인 중복 불가, 할인 구매한 교환권 불가",
+        "일부 매장 제외, 신정 등 공휴일 영업 → 매장에서 확인"
+      ],
+      "source": {
+        "label": "던킨 공식",
+        "url": "https://www.dunkindonuts.co.kr/event/view?id=5423"
+      },
+      "posts": {
         "instagram": "",
         "threads": "",
         "x": ""
       },
-      "checked": "2026-12-29"
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "P237",
+      "brand": "스타벅스",
+      "title": "앱 배달 2만원 이상 배달비 무료 + 바닐라 라떼 쿠폰",
+      "category": "카페",
+      "pay": [],
+      "anyone": true,
+      "channel": [
+        "배달",
+        "앱"
+      ],
+      "tags": [
+        "쿠폰",
+        "증정"
+      ],
+      "weekdays": [],
+      "start": "2027-01-01",
+      "end": "2027-01-03",
+      "benefits": [
+        "딜리버스 최종 결제 2만원 이상이면 배달비 무료",
+        "별다방 바닐라 라떼 무료 쿠폰 증정"
+      ],
+      "notes": [
+        "스타벅스 앱 Delivers 주문, 배달 가능 지역만 → 앱에서 확인",
+        "라떼 쿠폰은 배달 주문에만 사용, 발행일부터 5일",
+        "통신사 혜택 결제 불가, 1인 횟수는 공지에 없음"
+      ],
+      "source": {
+        "label": "스타벅스 공식",
+        "url": "https://www.starbucks.co.kr/whats_new/campaign_view.do?pro_seq=3697"
+      },
+      "posts": {
+        "instagram": "",
+        "threads": "",
+        "x": ""
+      },
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "P238",
+      "brand": "CU",
+      "title": "도시락·김밥 40% 할인 (회당 최대 4,000원)",
+      "category": "편의점",
+      "pay": [
+        "네이버페이",
+        "카카오페이",
+        "토스페이"
+      ],
+      "anyone": false,
+      "channel": [
+        "매장"
+      ],
+      "tags": [
+        "가격할인"
+      ],
+      "weekdays": [],
+      "start": "2027-01-01",
+      "end": "2027-01-31",
+      "benefits": [
+        "도시락 40%: 네이버페이 포인트·머니",
+        "줄김밥·용기김밥 40%: 카카오페이 머니·포인트",
+        "간편식사 30%: 토스 페이스페이 머니·계좌, 오전 6~10시"
+      ],
+      "notes": [
+        "도시락·김밥은 포켓CU 멤버십 QR 스캔 필수, 하루 1회·기간 내 5회",
+        "한 번에 최대 4,000원 할인",
+        "다른 할인 중복·제외 점포 → 점포에서 확인"
+      ],
+      "source": {
+        "label": "CU 공식",
+        "url": "https://www.instagram.com/p/DhmQ-RExskH/"
+      },
+      "posts": {
+        "instagram": "",
+        "threads": "",
+        "x": ""
+      },
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "P239",
+      "brand": "도미노피자",
+      "title": "새해 운세 보면 포장 40% 쿠폰 (선착순 10만 명)",
+      "category": "피자",
+      "pay": [],
+      "anyone": true,
+      "channel": [
+        "포장",
+        "앱"
+      ],
+      "tags": [
+        "쿠폰"
+      ],
+      "weekdays": [],
+      "start": "2026-12-30",
+      "end": "2027-01-31",
+      "benefits": [
+        "M·L 피자 포장 40% 할인, 쿠폰 1장에 최대 2판",
+        "도미노 스트리트에서 새해 운세 확인 시 쿠폰 코드 지급"
+      ],
+      "notes": [
+        "홈페이지·앱 회원 주문만, ID당 1회, 선착순",
+        "썹자·마이키친·세트 제외, 다른 할인 중복 불가",
+        "특수매장·미진행 매장 제외 → 이벤트 페이지에서 확인"
+      ],
+      "source": {
+        "label": "도미노피자 공식",
+        "url": "https://web.dominos.co.kr/event/viewHtml?seq=2501&gubun=E0200"
+      },
+      "posts": {
+        "instagram": "",
+        "threads": "",
+        "x": ""
+      },
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "P240",
+      "brand": "한솥",
+      "title": "요일마다 한 메뉴 할인, 토요일 덮밥 5,300원",
+      "category": "식사",
+      "pay": [],
+      "anyone": true,
+      "channel": [
+        "매장"
+      ],
+      "tags": [
+        "가격할인"
+      ],
+      "weekdays": [],
+      "start": "2027-01-01",
+      "end": "2027-02-05",
+      "benefits": [
+        "월 메가 치킨마요 5,400원 · 화 진달래 7,100원 · 수 돈까스도련님 고기고기 5,900원",
+        "목 제육잡채밥 5,700원 · 금 빅치킨마요 부대찌개 정식 7,400원",
+        "토 숯불직화구이 덮밥 5,300원 · 일 동백 5,500원",
+        "매일 닭강정(소) 2,900원 · 스팸 900원 · 콜라 355ml 1,600원"
+      ],
+      "notes": [
+        "품목마다 1회 10개까지, 권장가격 기준",
+        "배달 적용·제외 매장·다른 할인 중복 → 매장에서 확인"
+      ],
+      "source": {
+        "label": "한솥 공식",
+        "url": "https://www.hsd.co.kr/event/event_view/1422"
+      },
+      "posts": {
+        "instagram": "",
+        "threads": "",
+        "x": ""
+      },
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "P241",
+      "brand": "크리스피크림",
+      "title": "복받을거양 더즌 24,900 → 19,900원",
+      "category": "디저트",
+      "pay": [],
+      "anyone": true,
+      "channel": [
+        "매장"
+      ],
+      "tags": [
+        "쿠폰",
+        "가격할인"
+      ],
+      "weekdays": [],
+      "start": "2026-12-30",
+      "end": "2027-02-07",
+      "benefits": [
+        "2027 복받을거양 더즌 5천원 할인 (19,900원)"
+      ],
+      "notes": [
+        "롯데잇츠에서 쿠폰 받아 사용, 다른 제품으로 변경 불가",
+        "공항·휴게소·역사·특수점과 일부 매장 불가",
+        "배달 적용·1인 횟수·중복 → 롯데잇츠에서 확인"
+      ],
+      "source": {
+        "label": "롯데잇츠 공식",
+        "url": "https://www.lotteeatz.com/event/main/selectEvent/18768"
+      },
+      "posts": {
+        "instagram": "",
+        "threads": "",
+        "x": ""
+      },
+      "checked": "2026-12-31"
     }
   ]
 }
